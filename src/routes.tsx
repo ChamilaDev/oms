@@ -5,7 +5,8 @@ import { AppShell } from "@/components/layout/AppShell"
 // Every route in SCREENS.md. Each screen is its own chunk; unbuilt ones use the placeholder
 // (swap the element for the real page as each screen lands).
 const Placeholder = lazy(() => import("@/features/placeholder/PlaceholderPage"))
-const LoginPlaceholder = lazy(() => import("@/features/auth/LoginPlaceholder"))
+const LoginPage = lazy(() => import("@/features/auth/LoginPage"))
+const OverviewPage = lazy(() => import("@/features/overview/OverviewPage"))
 const KitPage = lazy(() => import("@/features/kit/KitPage"))
 
 function RouteFallback() {
@@ -21,11 +22,11 @@ export function AppRoutes() {
     <Suspense fallback={<RouteFallback />}>
       <Routes>
         {/* No shell */}
-        <Route path="/login" element={<LoginPlaceholder />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/kit" element={<KitPage />} />
 
         <Route element={<AppShell />}>
-          <Route index element={<Placeholder />} />
+          <Route index element={<OverviewPage />} />
           <Route path="orders" element={<Placeholder />} />
           <Route path="orders/:id" element={<Placeholder />} />
           <Route path="exceptions" element={<Placeholder />} />
