@@ -25,6 +25,10 @@ type RecommendationCardProps = {
   /** "Choose another action" options. */
   alternatives?: { text: string; meta?: string }[]
   onResolve?: (resolution: Resolution) => void
+  /** When given, the "similar" button calls this (e.g. to open a confirm dialog) instead of resolving in place. */
+  onApplySimilar?: () => void
+  /** Label for the "similar" button. Defaults to "Apply to N similar". */
+  similarLabel?: string
   onUndo?: () => void
   className?: string
 }
@@ -42,6 +46,8 @@ export function RecommendationCard({
   impact,
   alternatives = [],
   onResolve,
+  onApplySimilar,
+  similarLabel,
   onUndo,
   className,
 }: RecommendationCardProps) {
@@ -90,8 +96,11 @@ export function RecommendationCard({
             {recommendation}
           </Button>
           {similar > 0 && (
-            <Button variant="secondary" onClick={() => resolve({ kind: "similar", text: recommendation, count: similar })}>
-              Apply to {similar} similar
+            <Button
+              variant="secondary"
+              onClick={onApplySimilar ?? (() => resolve({ kind: "similar", text: recommendation, count: similar }))}
+            >
+              {similarLabel ?? `Apply to ${similar} similar`}
             </Button>
           )}
           {alternatives.length > 0 && (
