@@ -7,6 +7,8 @@ import { AppShell } from "@/components/layout/AppShell"
 const Placeholder = lazy(() => import("@/features/placeholder/PlaceholderPage"))
 const LoginPage = lazy(() => import("@/features/auth/LoginPage"))
 const OverviewPage = lazy(() => import("@/features/overview/OverviewPage"))
+const OrdersPage = lazy(() => import("@/features/orders/OrdersPage"))
+const OrderDetailPage = lazy(() => import("@/features/order-detail/OrderDetailPage"))
 const KitPage = lazy(() => import("@/features/kit/KitPage"))
 
 function RouteFallback() {
@@ -27,8 +29,8 @@ export function AppRoutes() {
 
         <Route element={<AppShell />}>
           <Route index element={<OverviewPage />} />
-          <Route path="orders" element={<Placeholder />} />
-          <Route path="orders/:id" element={<Placeholder />} />
+          <Route path="orders" element={<OrdersPage />} />
+          <Route path="orders/:id" element={<OrderDetailPage />} />
           <Route path="exceptions" element={<Placeholder />} />
           <Route path="fulfillment" element={<Placeholder />} />
           <Route path="shipments" element={<Placeholder />} />

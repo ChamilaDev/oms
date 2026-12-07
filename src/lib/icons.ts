@@ -8,6 +8,8 @@ import {
   DollarSign,
   Gift,
   Layers,
+  Mail,
+  MessageSquare,
   type LucideIcon,
   Package,
   ShoppingBag,
@@ -33,6 +35,9 @@ const icons: Record<string, LucideIcon> = {
   layers: Layers,
   gift: Gift,
   sun: Sun,
+  note: MessageSquare,
+  "message-square": MessageSquare,
+  mail: Mail,
   bell: Bell,
 }
 
