@@ -40,15 +40,12 @@ export function KpiCard({ label, value, icon, delta, hint, meter, meterTone = "b
         {typeof icon === "string" ? <NamedIcon name={icon} className="size-4 shrink-0 text-ink-3" /> : icon}
       </div>
       <p className="kpi truncate text-ink">{value}</p>
-      {meter !== undefined ? (
-        <Meter value={meter} tone={meterTone} label={label} valueText={`${meter}%`} className="mt-1.5" />
-      ) : (
-        (delta || hint) && (
-          <p className="flex min-w-0 items-center gap-1.5 text-[11.5px] leading-4 text-ink-3">
-            {delta && <Delta {...delta} />}
-            {hint && <span className="truncate">{hint}</span>}
-          </p>
-        )
+      {meter !== undefined && <Meter value={meter} tone={meterTone} label={label} valueText={`${meter}%`} className="mt-1.5" />}
+      {(delta || hint) && (
+        <div className="flex min-w-0 items-center gap-1.5 text-[11.5px] leading-4 text-ink-3">
+          {delta && <Delta {...delta} />}
+          {hint && <span className="truncate">{hint}</span>}
+        </div>
       )}
     </section>
   )
