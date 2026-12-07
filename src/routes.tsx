@@ -12,6 +12,9 @@ const OrderDetailPage = lazy(() => import("@/features/order-detail/OrderDetailPa
 const ExceptionsPage = lazy(() => import("@/features/exceptions/ExceptionsPage"))
 const FulfillmentPage = lazy(() => import("@/features/fulfillment/FulfillmentPage"))
 const ShipmentsPage = lazy(() => import("@/features/shipments/ShipmentsPage"))
+const ReturnsPage = lazy(() => import("@/features/returns/ReturnsPage"))
+const InventoryPage = lazy(() => import("@/features/inventory/InventoryPage"))
+const CustomersPage = lazy(() => import("@/features/customers/CustomersPage"))
 const KitPage = lazy(() => import("@/features/kit/KitPage"))
 
 function RouteFallback() {
@@ -37,9 +40,9 @@ export function AppRoutes() {
           <Route path="exceptions" element={<ExceptionsPage />} />
           <Route path="fulfillment" element={<FulfillmentPage />} />
           <Route path="shipments" element={<ShipmentsPage />} />
-          <Route path="returns" element={<Placeholder />} />
-          <Route path="inventory" element={<Placeholder />} />
-          <Route path="customers" element={<Placeholder />} />
+          <Route path="returns" element={<ReturnsPage />} />
+          <Route path="inventory" element={<InventoryPage />} />
+          <Route path="customers" element={<CustomersPage />} />
           <Route path="analytics" element={<Placeholder />} />
           <Route path="automations" element={<Placeholder />} />
           <Route path="scout" element={<Placeholder />} />
