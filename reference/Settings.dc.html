@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Channels — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 1010px">
+<dc-import name="Rail" active="settings" hint-size="84px,1010px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Settings</b><span class="xs m3">Sales channels</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main style="display: grid; grid-template-columns: 240px minmax(0, 1fr); flex: 1">
+<aside style="border-right: 1px solid var(--line); padding: 22px 12px; display: flex; flex-direction: column; gap: 2px; background: var(--surface)">
+<p class="cap" style="padding: 4px 10px 8px">Workspace</p>
+<a class="row" style="height: 36px; padding: 0 10px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-text); font-size: 13px; font-weight: 700"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Sales channels</a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35L12 3zM6 18h12M6 14h12"/></svg>Warehouses</a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Carriers &amp; rates</a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Return policy</a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg>Scout AI</a>
+<p class="cap" style="padding: 16px 10px 8px">Account</p>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21a6 6 0 0 0-12 0M10 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21a6 6 0 0 0-4-5.6M16 5.1a4 4 0 0 1 0 7.8"/></svg>Team &amp; roles</a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Notifications</a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4h22v16H1zM1 10h22"/></svg>Billing</a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a2 2 0 1 1 0 .01M21 2l-9.6 9.6M15.5 7.5L19 4M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z"/></svg>API &amp; webhooks</a>
+</aside>
+<section class="body" style="gap: 20px; max-width: 1060px">
+<div class="phead"><div><h1>Sales channels</h1><p class="m2" style="margin-top: 4px">Orders from these channels flow into Conduit within seconds. Stock levels sync back every 60 seconds.</p></div><button class="btn btn-pri"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Connect a channel</button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div class="card" style="padding: 18px"><div class="row" style="gap: 12px"><span class="ch shop" style="width: 40px; height: 40px; border-radius: 12px; font-size: 16px">S</span><div class="grow"><p class="md">Shopify</p><p class="xs m3">oaklinehome.myshopify.com</p></div><span class="tag g"><i></i>Synced 12 s ago</span></div><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px"><div class="well" style="padding: 10px 12px"><p class="xs m3">Orders today</p><p class="md num">512</p></div><div class="well" style="padding: 10px 12px"><p class="xs m3">Products</p><p class="md num">38</p></div><div class="well" style="padding: 10px 12px"><p class="xs m3">Stock sync</p><p class="md">On</p></div></div></div>
+<div class="card" style="padding: 18px"><div class="row" style="gap: 12px"><span class="ch amz" style="width: 40px; height: 40px; border-radius: 12px; font-size: 16px">a</span><div class="grow"><p class="md">Amazon · US</p><p class="xs m3">Seller Central · Merchant fulfilled</p></div><span class="tag g"><i></i>Synced 41 s ago</span></div><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px"><div class="well" style="padding: 10px 12px"><p class="xs m3">Orders today</p><p class="md num">388</p></div><div class="well" style="padding: 10px 12px"><p class="xs m3">Listings</p><p class="md num">112</p></div><div class="well" style="padding: 10px 12px"><p class="xs m3">Stock sync</p><p class="md">On</p></div></div></div>
+<div class="card" style="padding: 18px"><div class="row" style="gap: 12px"><span class="ch tik" style="width: 40px; height: 40px; border-radius: 12px; font-size: 16px">T</span><div class="grow"><p class="md">TikTok Shop</p><p class="xs m3">@oaklinehome</p></div><span class="tag a"><i></i>Rate limited · retrying</span></div><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px"><div class="well" style="padding: 10px 12px"><p class="xs m3">Orders today</p><p class="md num">231</p></div><div class="well" style="padding: 10px 12px"><p class="xs m3">Products</p><p class="md num">24</p></div><div class="well" style="padding: 10px 12px"><p class="xs m3">Stock sync</p><p class="md">Every 5 min</p></div></div></div>
+<div class="card" style="padding: 18px"><div class="row" style="gap: 12px"><span class="ch whl" style="width: 40px; height: 40px; border-radius: 12px; font-size: 16px">W</span><div class="grow"><p class="md">Wholesale portal</p><p class="xs m3">trade.oaklinehome.com · 86 accounts</p></div><span class="tag g"><i></i>Synced 2 m ago</span></div><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px"><div class="well" style="padding: 10px 12px"><p class="xs m3">Orders today</p><p class="md num">89</p></div><div class="well" style="padding: 10px 12px"><p class="xs m3">Price lists</p><p class="md num">4</p></div><div class="well" style="padding: 10px 12px"><p class="xs m3">Terms</p><p class="md">Net 30</p></div></div></div>
+</div>
+<section class="ai">
+<div class="ai-head row sp" style="padding: 14px 18px"><div class="row" style="gap: 10px"><span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><h2>How much Scout can do on its own</h2></div><span class="xs m3">Applies to the whole workspace</span></div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div class="well" style="padding: 14px"><div class="row sp"><p class="sm md">Suggest only</p><span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-2)"></span></div><p class="xs m3" style="margin-top: 6px">Scout recommends; a person approves every change.</p></div>
+<div class="well" style="padding: 14px; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); background: var(--surface)"><div class="row sp"><p class="sm md">Fix low-risk issues</p><span style="width: 18px; height: 18px; border-radius: 50%; border: 5px solid var(--brand)"></span></div><p class="xs m3" style="margin-top: 6px">Address fixes, merges and reroutes under $5 happen automatically.</p></div>
+<div class="well" style="padding: 14px"><div class="row sp"><p class="sm md">Full autopilot</p><span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-2)"></span></div><p class="xs m3" style="margin-top: 6px">Everything except refunds and cancellations over the limits below.</p></div>
+</div>
+<div class="row" style="gap: 12px; padding: 12px 0; border-top: 1px solid var(--line)"><div class="grow"><p class="sm md">Refunds without approval</p><p class="xs m3">Scout can refund damaged or lost items up to this amount</p></div><span class="inp" style="width: 120px; height: 34px">$ 100</span></div>
+<div class="row" style="gap: 12px; padding: 12px 0; border-top: 1px solid var(--line)"><div class="grow"><p class="sm md">Cancel high-risk orders</p><p class="xs m3">Only when fraud score is 90 or above</p></div><span class="sw"></span></div>
+<div class="row" style="gap: 12px; padding: 12px 0; border-top: 1px solid var(--line)"><div class="grow"><p class="sm md">Email customers about delays</p><p class="xs m3">Uses your brand voice and templates</p></div><span class="sw on"></span></div>
+<div class="row" style="gap: 12px; padding: 12px 0 0; border-top: 1px solid var(--line)"><div class="grow"><p class="sm md">Daily summary</p><p class="xs m3">Sent to #ops in Slack at 8:00 am PT</p></div><span class="sw on"></span></div>
+</div>
+</section>
+</section>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

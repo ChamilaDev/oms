@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rail — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd {{themeClass}}" style="width: 84px; min-height: 100%; display: flex">
+<nav class="rail" aria-label="Main" style="min-height: 100%">
+<a class="logo" href="Main.dc.html" aria-label="Conduit home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.5 6.5A7.5 7.5 0 1 0 17.5 17.5" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="12" r="2.4" fill="#1c1917"/></svg></a>
+<a class="ri {{c_home}}" href="Main.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg><span>Overview</span></a>
+<span class="sep"></span>
+<a class="ri {{c_orders}}" href="Orders.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Orders</span></a>
+<a class="ri {{c_exceptions}}" href="Exceptions.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg><span>Exceptions</span><span class="n">23</span></a>
+<a class="ri {{c_fulfil}}" href="Fulfillment.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7L12 12l8.7-5M12 22V12"/></svg><span>Fulfil</span></a>
+<a class="ri {{c_ship}}" href="Shipments.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span>Shipping</span></a>
+<a class="ri {{c_returns}}" href="Returns.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Returns</span></a>
+<a class="ri {{c_stock}}" href="Inventory.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>Stock</span></a>
+<a class="ri {{c_customers}}" href="Customers.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21a6 6 0 0 0-12 0M10 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21a6 6 0 0 0-4-5.6M16 5.1a4 4 0 0 1 0 7.8"/></svg><span>Customers</span></a>
+<span class="sep"></span>
+<a class="ri {{c_insights}}" href="Analytics.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg><span>Insights</span></a>
+<a class="ri {{c_automate}}" href="Automations.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg><span>Automate</span></a>
+<a class="ri {{c_scout}}" href="Scout.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span>Scout</span></a>
+<span class="grow" style="flex: 1"></span>
+<a class="ri {{c_settings}}" href="Settings.dc.html"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></a>
+<span class="av l a2" style="margin-top: 8px; box-shadow: 0 0 0 2px var(--rail-2)">MJ</span>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"active":{"editor":"enum","options":["home","orders","exceptions","fulfil","ship","returns","stock","customers","insights","automate","scout","settings"],"default":"home"},"$preview":{"width":84,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    const a = this.props.active || 'home';
+    const v = { themeClass: t === 'dark' ? 'dark' : '' };
+    ['home','orders','exceptions','fulfil','ship','returns','stock','customers','insights','automate','scout','settings'].forEach(k => { v['c_' + k] = k === a ? 'on' : ''; });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

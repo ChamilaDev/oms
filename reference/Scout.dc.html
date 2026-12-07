@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scout AI — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 1120px">
+<dc-import name="Rail" active="scout" hint-size="84px,1120px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Scout</b><span class="xs m3">New conversation</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main style="display: grid; grid-template-columns: 270px minmax(0, 1fr); flex: 1; min-height: 0">
+<aside style="border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--surface)">
+<button class="btn btn-pri" style="justify-content: flex-start; margin-bottom: 12px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New conversation</button>
+<p class="cap" style="padding: 6px 10px">Today</p>
+<a class="row" style="height: 36px; padding: 0 10px; border-radius: 10px; background: var(--brand-soft); font-size: 13px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span class="ell">Why is DFW shipping slower?</span></a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="ell">Duvet stock for January</span></a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg><span class="ell">Fraud pattern from Miami</span></a>
+<p class="cap" style="padding: 14px 10px 6px">This week</p>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg><span class="ell">Cyber Monday recap</span></a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="ell">TikTok return reasons</span></a>
+<a class="row m2" style="height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21a6 6 0 0 0-12 0M10 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21a6 6 0 0 0-4-5.6M16 5.1a4 4 0 0 1 0 7.8"/></svg><span class="ell">Wholesale overdue invoices</span></a>
+<div style="flex: 1"></div>
+<div class="well" style="padding: 14px">
+<p class="sm md">What Scout can do</p>
+<div class="col" style="gap: 7px; margin-top: 10px">
+<div class="row xs m2"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Read orders, stock, shipments, returns</div>
+<div class="row xs m2"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Change carriers and warehouses</div>
+<div class="row xs m2"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Draft emails and purchase orders</div>
+<div class="row xs m3"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a2 2 0 1 1 0 .01M21 2l-9.6 9.6M15.5 7.5L19 4M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z"/></svg>Refunds over $100 need approval</div>
+</div>
+<a class="xs b bt" href="Settings.dc.html" style="display: inline-block; margin-top: 10px">Permissions</a>
+</div>
+</aside>
+<section style="position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--bg)">
+<div style="flex: 1; padding: 28px 48px 170px; max-width: 920px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div class="row" style="justify-content: flex-end"><div style="max-width: 70%; padding: 11px 15px; border-radius: 16px 16px 4px 16px; background: var(--ink); color: var(--surface)">Why are DFW orders shipping slower this week?</div></div>
+<div class="row" style="align-items: flex-start; gap: 12px">
+<span class="spark l"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span>
+<div class="grow col" style="gap: 14px; min-width: 0">
+<div class="row xs m3" style="gap: 6px"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Looked at 4,212 DFW-1 orders, staffing and carrier scans · 3s</div>
+<p style="font-size: 14.5px; line-height: 23px">Time to ship at DFW-1 rose from <b>5.6 h to 8.9 h</b> since Wednesday. Two things explain almost all of it:</p>
+<div class="card" style="padding: 16px">
+<div class="row sp"><p class="sm md">Time to ship · DFW-1</p><span class="xs m3">hours, by day</span></div>
+<div class="row" style="align-items: flex-end; gap: 10px; height: 130px; margin-top: 12px">
+<div class="col grow" style="align-items: center; gap: 6px"><span class="xs num m2">5.4</span><div style="width: 100%; height: 61px; border-radius: 6px; background: var(--c6)"></div><span class="xs m3">Mon</span></div>
+<div class="col grow" style="align-items: center; gap: 6px"><span class="xs num m2">5.6</span><div style="width: 100%; height: 63px; border-radius: 6px; background: var(--c6)"></div><span class="xs m3">Tue</span></div>
+<div class="col grow" style="align-items: center; gap: 6px"><span class="xs num m2">7.8</span><div style="width: 100%; height: 88px; border-radius: 6px; background: var(--brand)"></div><span class="xs m3">Wed</span></div>
+<div class="col grow" style="align-items: center; gap: 6px"><span class="xs num m2">9.6</span><div style="width: 100%; height: 108px; border-radius: 6px; background: var(--brand)"></div><span class="xs m3">Thu</span></div>
+<div class="col grow" style="align-items: center; gap: 6px"><span class="xs num m2">9.1</span><div style="width: 100%; height: 103px; border-radius: 6px; background: var(--brand)"></div><span class="xs m3">Fri</span></div>
+<div class="col grow" style="align-items: center; gap: 6px"><span class="xs num m2">8.9</span><div style="width: 100%; height: 100px; border-radius: 6px; background: var(--brand)"></div><span class="xs m3">Sat</span></div>
+</div>
+</div>
+<div class="col" style="gap: 10px; font-size: 14.5px; line-height: 23px">
+<p><b>1. Two packers are out sick</b> since Wednesday, so packing capacity dropped from 6 stations to 4 while volume was 2.4× normal.</p>
+<p><b>2. UPS moved the DFW pickup</b> from 6 pm to 4 pm on Thursday. Parcels packed after 4 pm now wait until the next day, adding about 14 hours to 31% of orders.</p>
+</div>
+<div class="row wrap" style="gap: 8px"><button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21a6 6 0 0 0-12 0M10 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21a6 6 0 0 0-4-5.6M16 5.1a4 4 0 0 1 0 7.8"/></svg>Request 2 temp packers</button><button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Ask UPS for a second pickup</button><button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 13V9a4 4 0 0 1 4-4h5M18 11v4a4 4 0 0 1-4 4H9"/></svg>Send Texas orders via FedEx</button></div>
+<div class="row m3" style="gap: 2px"><button class="icb" style="width: 28px; height: 28px" aria-label="Copy"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button><button class="icb" style="width: 28px; height: 28px" aria-label="Regenerate"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15"/></svg></button><span class="xs" style="margin-left: 6px">Sources: DFW-1 orders · staffing roster · UPS pickup log</span></div>
+</div>
+</div>
+<div class="row" style="justify-content: flex-end"><div style="max-width: 70%; padding: 11px 15px; border-radius: 16px 16px 4px 16px; background: var(--ink); color: var(--surface)">Send tomorrow’s Texas orders via FedEx.</div></div>
+<div class="row" style="align-items: flex-start; gap: 12px">
+<span class="spark l"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span>
+<div class="ai grow" style="padding: 0">
+<div class="ai-head row sp" style="padding: 12px 16px"><p class="sm b">Confirm action</p><span class="tag o">Needs your approval</span></div>
+<div style="padding: 16px">
+<p class="sm">Change the carrier for orders shipping from DFW-1 to Texas addresses on <b>Mon, Dec 7</b>, from UPS Ground to FedEx Home Delivery.</p>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px">
+<div class="well" style="padding: 10px 12px"><p class="xs m3">Orders affected</p><p class="md num">~128</p></div>
+<div class="well" style="padding: 10px 12px"><p class="xs m3">Extra cost</p><p class="md num">+$153.60</p></div>
+<div class="well" style="padding: 10px 12px"><p class="xs m3">On-time</p><p class="md num pos">94% → 99%</p></div>
+</div>
+<div class="row" style="gap: 8px; margin-top: 14px"><button class="btn btn-pri">Confirm and apply</button><button class="btn btn-sec">Make it a rule</button><button class="btn btn-ghost">Cancel</button></div>
+</div>
+</div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 48px 22px; background: linear-gradient(transparent, var(--bg) 35%)">
+<div style="max-width: 824px; margin: 0 auto">
+<div class="row wrap" style="gap: 8px; margin-bottom: 10px"><span class="chip ai">Which orders will miss their promise date?</span><span class="chip ai">Draft a delay email for Texas customers</span><span class="chip ai">Compare DFW-1 with LAX-1</span></div>
+<div class="card" style="padding: 12px 12px 10px 16px; box-shadow: var(--pop)">
+<p class="m3" style="font-size: 14px">Ask about orders, stock, carriers, or tell Scout what to change…</p>
+<div class="row sp" style="margin-top: 14px"><div class="row" style="gap: 6px"><button class="icb bd" style="width: 32px; height: 32px" aria-label="Attach"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span class="chip" style="height: 30px"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35L12 3zM6 18h12M6 14h12"/></svg>DFW-1<svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></span></div><button class="btn btn-pri" style="width: 36px; padding: 0" aria-label="Send"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exceptions — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 1140px">
+<dc-import name="Rail" active="exceptions" hint-size="84px,1140px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Exceptions</b><span class="xs m3">Needs attention</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main class="body" style="gap: 18px">
+<div class="phead">
+<div><h1>Exceptions</h1><p class="m2" style="margin-top: 4px">Scout checks every order as it arrives. These <b style="color: var(--ink)">{{openCount}}</b> need a decision; <b style="color: var(--ink)">{{autoCount}}</b> more were fixed automatically today.</p></div>
+<div class="row wrap"><button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>Auto-resolve rules</button><button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Resolve all low-risk</button></div>
+</div>
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+<div class="card kpi"><span class="lbl">Open now</span><p class="big">{{openCount}}</p><p class="xs m3">$11,546 in orders waiting</p></div>
+<div class="card kpi"><span class="lbl">Fixed by Scout today</span><p class="big">41</p><p class="xs m3">address fixes, merges, reroutes</p></div>
+<div class="card kpi"><span class="lbl">Median time to resolve</span><p class="big">7 min</p><div class="row"><span class="delta up"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>62%</span><span class="xs m3">since Scout</span></div></div>
+<div class="card kpi"><span class="lbl">Chargebacks avoided · 30 days</span><p class="big">$18,240</p><p class="xs m3">24 orders cancelled before shipping</p></div>
+</section>
+<div class="row wrap" style="gap: 8px"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <b>{{c.n}}</b></button></sc-for></div>
+
+<div style="display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 18px; align-items: start">
+<section class="card" style="overflow: hidden">
+<div class="row sp" style="padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--sunken)"><span class="sm md">Sorted by impact</span><button class="btn btn-ghost sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12M3 12h8M3 17h4M17 8v12M14 17l3 3 3-3"/></svg>Impact</button></div>
+<sc-for list="{{items}}" as="x" hint-placeholder-count="6">
+<button class="{{x.cls}}" onClick="{{x.pick}}">
+<span class="{{x.ic}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span>
+<div class="grow">
+<div class="row sp"><span class="mono xs m2">{{x.order}}</span><span class="xs m3">{{x.doneL}}</span></div>
+<p class="sm md xt" style="margin-top: 3px">{{x.title}}</p>
+<div class="row" style="margin-top: 6px"><span class="{{x.sev}}">{{x.sevL}}</span><span class="xs m3 ell">{{x.who}} · {{x.amount}}</span></div>
+</div>
+</button>
+</sc-for>
+</section>
+
+<section class="col" style="gap: 16px">
+<div class="card" style="padding: 20px 22px">
+<div class="row sp wrap" style="gap: 12px"><div class="row"><span class="{{cur.sev}}">{{cur.sevL}}</span><span class="tag ol">{{cur.cat}}</span><span class="xs m3">Flagged {{cur.age}} ago</span></div><div class="row"><span class="mono sm md">{{cur.order}}</span><span class="sm m3">· {{cur.amount}}</span></div></div>
+<h2 style="font-size: 20px; line-height: 28px; margin-top: 12px">{{cur.title}}</h2>
+<p class="m2" style="margin-top: 6px">{{cur.summary}}</p>
+<p class="cap" style="margin-top: 18px">Signals Scout used</p>
+<div class="col" style="gap: 8px; margin-top: 10px"><sc-for list="{{signals}}" as="g" hint-placeholder-count="4"><div class="row sm" style="gap: 10px"><span class="bt"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span>{{g.s}}</div></sc-for></div>
+</div>
+
+<div class="ai">
+<div class="ai-head row sp" style="padding: 12px 18px"><div class="row" style="gap: 10px"><span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><h2>Recommended</h2></div><span class="conf">Confidence <b><sc-for list="{{confBars}}" as="b" hint-placeholder-count="4"><i class="{{b.cls}}"></i></sc-for></b></span></div>
+<div style="padding: 18px">
+<p class="b" style="font-size: 17px">{{cur.rec}}</p>
+<p class="sm m2" style="margin-top: 4px">{{cur.recWhy}}</p>
+<div class="row well" style="gap: 10px; padding: 10px 12px; margin-top: 14px"><span class="pos"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18M17 6h6v6"/></svg></span><span class="sm">{{cur.impact}}</span></div>
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<div class="row wrap" style="gap: 8px; margin-top: 16px"><button class="btn btn-pri" onClick="{{resolve}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{cur.rec}}</button><sc-if value="{{hasSimilar}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sec" onClick="{{resolve}}">{{similarL}}</button></sc-if><button class="btn btn-ghost">Choose another action</button></div>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div class="row" style="gap: 10px; margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--green-bg); color: var(--green)"><span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span class="sm md grow">Resolved. Scout logged the decision and will learn from it.</span><button class="btn btn-ghost sm" onClick="{{undo}}">Undo</button></div>
+</sc-if>
+</div>
+</div>
+
+<div class="card" style="padding: 16px 18px">
+<div class="row sp"><p class="sm md">Other options</p><span class="xs m3">Scout’s ranking</span></div>
+<div class="col" style="gap: 8px; margin-top: 12px">
+<div class="row well" style="padding: 10px 12px; gap: 10px"><span class="sm grow">Hold and email the customer for confirmation</span><span class="xs m3">resolves in ~1 day</span><button class="btn btn-sec sm">Use</button></div>
+<div class="row well" style="padding: 10px 12px; gap: 10px"><span class="sm grow">Approve anyway and add signature on delivery</span><span class="xs m3">higher risk</span><button class="btn btn-sec sm">Use</button></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    const st = this.state || {};
+    const cat = st.cat || 'All';
+    const selId = st.sel || 'x1';
+    const done = st.done || {};
+    const set = (o) => this.setState(o);
+    const X = [
+      { id: 'x1', cat: 'Fraud risk', order: '#OK-48210', who: 'K. Williams', amount: '$1,190.00', age: '4 min', sev: 'tag r', sevL: 'Fraud 87',
+        title: 'High-value order from a brand-new account', summary: 'Six Ember candle gift sets shipped to a freight forwarder in Miami, paid with a card issued in another country. Billing ZIP does not match.',
+        signals: ['Account created 6 minutes before ordering', 'Shipping address is a known freight forwarder', 'Card country (BR) differs from billing country (US)', '3 orders from the same IP in 20 minutes'],
+        rec: 'Cancel and refund', recWhy: '9 of the last 10 orders matching this pattern led to chargebacks.', conf: 4, similar: 3, impact: 'Avoids a likely $1,190 chargeback + $15 fee' },
+      { id: 'x2', cat: 'Address issues', order: '#OK-48177', who: 'Marcus Lee', amount: '$84.00', age: '28 min', sev: 'tag a', sevL: 'Address',
+        title: 'Apartment number missing', summary: 'The address resolves to a 120-unit building in Brooklyn. Without a unit number, UPS will likely return the parcel.',
+        signals: ['Address is a multi-unit building', 'Customer’s previous order used “Apt 4C”', 'No delivery instructions given'],
+        rec: 'Use “Apt 4C” from the previous order', recWhy: 'Same customer, same street address, 5 weeks ago, delivered successfully.', conf: 3, similar: 4, impact: 'Prevents a $12 return-to-sender and a 6-day delay' },
+      { id: 'x3', cat: 'Stock conflicts', order: '12 orders', who: 'Linen Duvet Cover · Queen · Sage', amount: '$1,776.00', age: '1 h', sev: 'tag r', sevL: 'Stock',
+        title: 'Oversold by 12 units at LAX-1', summary: 'Shopify and TikTok Shop sold the last units at the same time during the 2 pm spike. EWR-2 has 31 units.',
+        signals: ['LAX-1 on hand: 9 · allocated: 21', 'EWR-2 on hand: 31 · allocated: 4', 'Transit EWR-2 → West Coast adds 2 days'],
+        rec: 'Fulfil the 12 orders from EWR-2', recWhy: '10 of 12 still arrive by their promise date; 2 will be one day late.', conf: 4, similar: 0, impact: 'Ships today instead of waiting 9 days for restock' },
+      { id: 'x4', cat: 'Carrier delays', order: '46 orders', who: 'UPS Ground · Texas', amount: '$4,210.00', age: '2 h', sev: 'tag a', sevL: 'Delay',
+        title: 'UPS weather delay in the Dallas hub', summary: 'UPS has flagged a 1–2 day delay for Ground parcels through DFW. 46 of today’s orders ship from DFW-1 to Texas addresses.',
+        signals: ['UPS service alert issued 1:12 pm', 'FedEx Home Delivery unaffected', 'All 46 orders still in packing or ready to ship'],
+        rec: 'Switch the 46 orders to FedEx Home', recWhy: 'Arrives on promise for all 46. Costs $55.20 more in total.', conf: 3, similar: 0, impact: 'Keeps on-time rate above 97% for the week' },
+      { id: 'x5', cat: 'Payment failed', order: '#WH-2088', who: 'Harbor Goods Co.', amount: '$2,480.00', age: '3 h', sev: 'tag r', sevL: 'Payment',
+        title: 'Wholesale card declined', summary: 'The card on file for Harbor Goods Co. was declined (insufficient funds). They usually pay by invoice on Net 30.',
+        signals: ['Customer since 2023 · 14 orders · never late', 'Card was added last month', 'Credit limit available: $6,000'],
+        rec: 'Switch to Net 30 invoice and release', recWhy: 'Account in good standing with available credit.', conf: 4, similar: 1, impact: 'Ships today; invoice due Jan 5' },
+      { id: 'x6', cat: 'Fraud risk', order: '#OK-48196', who: 'Samir Haddad', amount: '$860.00', age: '25 min', sev: 'tag a', sevL: 'Fraud 74',
+        title: 'Billing and shipping in different states', summary: 'Gift order to Seattle billed to Chicago. First order from this customer, but email and phone have a long history.',
+        signals: ['Gift message included', 'Email address is 9 years old', 'Phone number matches billing'],
+        rec: 'Approve and ship', recWhy: 'Looks like a genuine gift. Similar orders had a 0.4% chargeback rate.', conf: 3, similar: 7, impact: '$860 order released' }
+    ];
+    const cats = [['All', 23], ['Fraud risk', 11], ['Address issues', 5], ['Stock conflicts', 3], ['Carrier delays', 2], ['Payment failed', 2]];
+    const icon = { 'Fraud risk': 'fic r', 'Address issues': 'fic a', 'Stock conflicts': 'fic r', 'Carrier delays': 'fic a', 'Payment failed': 'fic r' };
+    const list = X.filter((x) => cat === 'All' || x.cat === cat);
+    const cur = X.find((x) => x.id === selId) || X[0];
+    const nDone = Object.values(done).filter(Boolean).length;
+    return {
+      cats: cats.map(([c, n]) => ({ label: c, n, cls: c === cat ? 'chip on' : 'chip', pick: () => set({ cat: c }) })),
+      items: list.map((x) => ({ ...x, cls: (x.id === cur.id ? 'xi on' : 'xi') + (done[x.id] ? ' done' : ''), ic: icon[x.cat], pick: () => set({ sel: x.id }), doneL: done[x.id] ? 'Resolved' : x.age })),
+      cur, signals: cur.signals.map((s) => ({ s })), confBars: [1, 2, 3, 4].map((i) => ({ cls: i <= cur.conf ? 'f' : '' })),
+      hasSimilar: cur.similar > 0, similarL: 'Apply to ' + cur.similar + ' similar',
+      isDone: !!done[cur.id], notDone: !done[cur.id],
+      resolve: () => set({ done: { ...done, [cur.id]: true } }), undo: () => set({ done: { ...done, [cur.id]: false } }),
+      openCount: 23 - nDone, autoCount: 41
+    };
+  }
+
+}
+</script>
+</body>
+</html>

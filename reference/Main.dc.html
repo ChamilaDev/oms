@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 1600px">
+<dc-import name="Rail" active="home" hint-size="84px,1600px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Overview</b><span class="xs m3">Sunday, 6 December</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main class="body">
+<div class="phead">
+<div>
+<h1>Good afternoon, Maya</h1>
+<p class="m2" style="margin-top: 4px">Cyber Week, day 6. <b style="color: var(--ink)">1,284 orders</b> so far today, 18% ahead of last Sunday.</p>
+</div>
+<div class="row wrap">
+<div class="seg"><span class="on">Today</span><span>7 days</span><span>30 days</span></div>
+<button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export</button>
+<button class="btn btn-pri"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create order</button>
+</div>
+</div>
+
+<section class="ai">
+<div class="ai-head row sp" style="padding: 12px 16px">
+<div class="row" style="gap: 10px"><span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><h2>Scout found 4 things that need you today</h2><span class="tag o">Updated 3:38 pm</span></div>
+<div class="row"><button class="btn btn-ghost sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15"/></svg>Refresh</button><a class="btn btn-ghost sm" href="Exceptions.dc.html">Open exceptions<svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0">
+<div style="padding: 16px 18px; border-right: 1px solid var(--line)">
+<div class="row sp"><span class="tag r"><i></i>Stockout in 3 days</span><span class="conf">Confidence <b><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></b></span></div>
+<p class="md" style="margin-top: 10px">Linen Duvet Cover, Queen · Sage</p>
+<p class="sm m2" style="margin-top: 4px">142 open orders and selling 61/day. Supplier lead time is 9 days, so reorder now.</p>
+<div class="row" style="margin-top: 12px"><button class="btn btn-pri sm">Draft PO · 600 units</button><button class="btn btn-ghost sm">Details</button></div>
+</div>
+<div style="padding: 16px 18px; border-right: 1px solid var(--line)">
+<div class="row sp"><span class="tag a"><i></i>Late-delivery risk</span><span class="conf">Confidence <b><i class="f"></i><i class="f"></i><i class="f"></i><i></i></b></span></div>
+<p class="md" style="margin-top: 10px">UPS Ground delays in Texas</p>
+<p class="sm m2" style="margin-top: 4px">46 DFW orders may miss their promise date. FedEx Home gets there a day sooner for $1.20 more each.</p>
+<div class="row" style="margin-top: 12px"><button class="btn btn-pri sm">Reroute 46 orders</button><button class="btn btn-ghost sm">Compare</button></div>
+</div>
+<div style="padding: 16px 18px; border-right: 1px solid var(--line)">
+<div class="row sp"><span class="tag r"><i></i>Fraud risk</span><span class="conf">Confidence <b><i class="f"></i><i class="f"></i><i class="f"></i><i></i></b></span></div>
+<p class="md" style="margin-top: 10px">11 orders held · $4,830</p>
+<p class="sm m2" style="margin-top: 4px">Mismatched billing and shipping, 3 from one IP, new accounts ordering high-value candles in bulk.</p>
+<div class="row" style="margin-top: 12px"><a class="btn btn-pri sm" href="Exceptions.dc.html">Review 11</a><button class="btn btn-ghost sm">Why flagged?</button></div>
+</div>
+<div style="padding: 16px 18px">
+<div class="row sp"><span class="tag g"><i></i>Opportunity</span><span class="conf">Confidence <b><i class="f"></i><i class="f"></i><i></i><i></i></b></span></div>
+<p class="md" style="margin-top: 10px">TikTok Shop up 340% since 1 pm</p>
+<p class="sm m2" style="margin-top: 4px">A creator video featuring the Ember candle set. LAX-1 needs 2 more packers on the evening shift.</p>
+<div class="row" style="margin-top: 12px"><button class="btn btn-pri sm">Notify LAX-1 lead</button><button class="btn btn-ghost sm">Dismiss</button></div>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+<div class="card kpi"><div class="row sp"><span class="lbl">Orders today</span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><p class="big">1,284</p><div class="row"><span class="delta up"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>18%</span><span class="xs m3">vs last Sunday</span></div></div>
+<div class="card kpi"><div class="row sp"><span class="lbl">Revenue</span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><p class="big">$96,420</p><div class="row"><span class="delta up"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>22%</span><span class="xs m3">vs last Sunday</span></div></div>
+<div class="card kpi"><div class="row sp"><span class="lbl">Average order</span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4h22v16H1zM1 10h22"/></svg></div><p class="big">$75.09</p><div class="row"><span class="delta up"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>3.4%</span><span class="xs m3">vs 30-day avg</span></div></div>
+<div class="card kpi"><div class="row sp"><span class="lbl">Time to ship</span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"/></svg></div><p class="big">6.4 h</p><div class="row"><span class="delta up"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>1.1 h</span><span class="xs m3">faster than last week</span></div></div>
+<div class="card kpi"><div class="row sp"><span class="lbl">Shipped on time</span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></div><p class="big">97.2%</p><div class="bar" style="margin-top: 6px"><i style="width: 97.2%; background: var(--green)"></i></div></div>
+</section>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px">
+<section class="card">
+<div class="card-h"><div><h2>Orders by hour</h2><p class="sm m3">Today vs last Sunday</p></div><div class="row"><span class="lg"><i style="background: var(--brand)"></i>Today</span><span class="lg"><i style="background: var(--ink-4)"></i>Last Sunday</span></div></div>
+<div class="card-b" style="position: relative">
+<svg viewBox="0 0 760 250" width="100%" role="img" aria-label="chart" style="display:block"><line class="grid-l" x1="40" x2="748" y1="218.0" y2="218.0" stroke-dasharray="3 4"/><text class="ax" x="30" y="222.0" text-anchor="end">0</text><line class="grid-l" x1="40" x2="748" y1="150.7" y2="150.7" stroke-dasharray="3 4"/><text class="ax" x="30" y="154.7" text-anchor="end">100</text><line class="grid-l" x1="40" x2="748" y1="83.3" y2="83.3" stroke-dasharray="3 4"/><text class="ax" x="30" y="87.3" text-anchor="end">200</text><line class="grid-l" x1="40" x2="748" y1="16.0" y2="16.0" stroke-dasharray="3 4"/><text class="ax" x="30" y="20.0" text-anchor="end">300</text><text class="ax" x="40.0" y="244" text-anchor="middle">12a</text><text class="ax" x="181.6" y="244" text-anchor="middle">3a</text><text class="ax" x="323.2" y="244" text-anchor="middle">6a</text><text class="ax" x="464.8" y="244" text-anchor="middle">9a</text><text class="ax" x="606.4" y="244" text-anchor="middle">12p</text><text class="ax" x="748.0" y="244" text-anchor="middle">3p</text><path class="ln-b" d="M40.0,205.9 C63.6,205.9 63.6,209.9 87.2,209.9 C110.8,209.9 110.8,212.6 134.4,212.6 C158.0,212.6 158.0,213.3 181.6,213.3 C205.2,213.3 205.2,213.3 228.8,213.3 C252.4,213.3 252.4,209.9 276.0,209.9 C299.6,209.9 299.6,200.5 323.2,200.5 C346.8,200.5 346.8,188.4 370.4,188.4 C394.0,188.4 394.0,175.6 417.6,175.6 C441.2,175.6 441.2,168.2 464.8,168.2 C488.4,168.2 488.4,162.8 512.0,162.8 C535.6,162.8 535.6,160.1 559.2,160.1 C582.8,160.1 582.8,156.1 606.4,156.1 C630.0,156.1 630.0,152.7 653.6,152.7 C677.2,152.7 677.2,150.0 700.8,150.0 C724.4,150.0 724.4,153.4 748.0,153.4"/><defs><linearGradient id="gh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity=".22"/><stop offset="1" stop-color="var(--brand)" stop-opacity="0"/></linearGradient></defs><path d="M40.0,201.8 C63.6,201.8 63.6,207.9 87.2,207.9 C110.8,207.9 110.8,211.3 134.4,211.3 C158.0,211.3 158.0,212.6 181.6,212.6 C205.2,212.6 205.2,211.9 228.8,211.9 C252.4,211.9 252.4,207.2 276.0,207.2 C299.6,207.2 299.6,195.1 323.2,195.1 C346.8,195.1 346.8,179.6 370.4,179.6 C394.0,179.6 394.0,163.5 417.6,163.5 C441.2,163.5 441.2,153.4 464.8,153.4 C488.4,153.4 488.4,148.0 512.0,148.0 C535.6,148.0 535.6,143.3 559.2,143.3 C582.8,143.3 582.8,137.2 606.4,137.2 C630.0,137.2 630.0,131.8 653.6,131.8 C677.2,131.8 677.2,45.0 700.8,45.0 C724.4,45.0 724.4,73.9 748.0,73.9 L748.0,218 L40.0,218 Z" fill="url(#gh)"/><path class="ln-a" d="M40.0,201.8 C63.6,201.8 63.6,207.9 87.2,207.9 C110.8,207.9 110.8,211.3 134.4,211.3 C158.0,211.3 158.0,212.6 181.6,212.6 C205.2,212.6 205.2,211.9 228.8,211.9 C252.4,211.9 252.4,207.2 276.0,207.2 C299.6,207.2 299.6,195.1 323.2,195.1 C346.8,195.1 346.8,179.6 370.4,179.6 C394.0,179.6 394.0,163.5 417.6,163.5 C441.2,163.5 441.2,153.4 464.8,153.4 C488.4,153.4 488.4,148.0 512.0,148.0 C535.6,148.0 535.6,143.3 559.2,143.3 C582.8,143.3 582.8,137.2 606.4,137.2 C630.0,137.2 630.0,131.8 653.6,131.8 C677.2,131.8 677.2,45.0 700.8,45.0 C724.4,45.0 724.4,73.9 748.0,73.9"/><circle cx="748.0" cy="73.9" r="4.5" fill="var(--surface)" stroke="var(--brand)" stroke-width="2.5"/><line x1="700.8" x2="700.8" y1="45.0" y2="14" stroke="var(--ink-4)" stroke-dasharray="2 3"/><circle cx="700.8" cy="45.0" r="4" fill="var(--brand)"/></svg>
+<div class="row" style="position: absolute; left: 30%; top: 22px; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 10px; background: var(--surface); border: 1px solid var(--brand-line); box-shadow: var(--pop)"><span class="spark" style="width: 20px; height: 20px; border-radius: 6px"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><span class="xs"><b>2 pm spike:</b> TikTok Shop creator video, 257 orders in one hour</span></div>
+</div>
+</section>
+<section class="card">
+<div class="card-h"><div><h2>Channel mix</h2><p class="sm m3">1,284 orders today</p></div><button class="icb" aria-label="More"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></button></div>
+<div class="card-b col" style="gap: 14px">
+<div class="sbar" style="height: 12px"><i style="flex: 512; background: var(--c1)"></i><i style="flex: 388; background: var(--c2)"></i><i style="flex: 231; background: var(--c3)"></i><i style="flex: 89; background: var(--c4)"></i><i style="flex: 64; background: var(--c5)"></i></div>
+<div class="row" style="gap: 12px"><span class="ch shop">S</span><span class="sm md grow">Shopify store</span><span class="sm num m2">512</span><span class="sm num md" style="width: 64px; text-align: right">$41,280</span><span class="lg" style="width: 14px"><i style="background: var(--c1)"></i></span></div>
+<div class="row" style="gap: 12px"><span class="ch amz">a</span><span class="sm md grow">Amazon</span><span class="sm num m2">388</span><span class="sm num md" style="width: 64px; text-align: right">$26,910</span><span class="lg" style="width: 14px"><i style="background: var(--c2)"></i></span></div>
+<div class="row" style="gap: 12px"><span class="ch tik">T</span><span class="sm md grow">TikTok Shop <span class="tag g" style="height: 18px; font-size: 10.5px; margin-left: 4px">+340%</span></span><span class="sm num m2">231</span><span class="sm num md" style="width: 64px; text-align: right">$12,705</span><span class="lg" style="width: 14px"><i style="background: var(--c3)"></i></span></div>
+<div class="row" style="gap: 12px"><span class="ch whl">W</span><span class="sm md grow">Wholesale</span><span class="sm num m2">89</span><span class="sm num md" style="width: 64px; text-align: right">$11,125</span><span class="lg" style="width: 14px"><i style="background: var(--c4)"></i></span></div>
+<div class="row" style="gap: 12px"><span class="ch pos">R</span><span class="sm md grow">Retail stores</span><span class="sm num m2">64</span><span class="sm num md" style="width: 64px; text-align: right">$4,400</span><span class="lg" style="width: 14px"><i style="background: var(--c5)"></i></span></div>
+</div>
+</section>
+</div>
+
+<section class="card">
+<div class="card-h"><div><h2>Fulfillment pipeline</h2><p class="sm m3">Today’s 1,284 orders across 3 warehouses</p></div><a class="btn btn-ghost sm" href="Fulfillment.dc.html">Open fulfillment<svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card-b">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div class="well" style="padding: 14px"><div class="row sp"><span class="sm md">New</span><span class="tag ol">SLA 2h</span></div><p class="big" style="margin-top: 8px">214</p><p class="xs m3">oldest 48 min</p><div class="bar" style="margin-top: 10px"><i style="width: 17%; background: var(--c6)"></i></div></div>
+<div class="well" style="padding: 14px"><div class="row sp"><span class="sm md">Picking</span><span class="tag ol">SLA 3h</span></div><p class="big" style="margin-top: 8px">168</p><p class="xs m3">12 pickers active</p><div class="bar" style="margin-top: 10px"><i style="width: 13%; background: var(--c4)"></i></div></div>
+<div class="well" style="padding: 14px"><div class="row sp"><span class="sm md">Packing</span><span class="tag a">8 over SLA</span></div><p class="big" style="margin-top: 8px">96</p><p class="xs m3">LAX-1 is the bottleneck</p><div class="bar" style="margin-top: 10px"><i style="width: 8%; background: var(--c5)"></i></div></div>
+<div class="well" style="padding: 14px"><div class="row sp"><span class="sm md">Ready to ship</span><span class="tag ol">Pickup 5 pm</span></div><p class="big" style="margin-top: 8px">132</p><p class="xs m3">UPS, FedEx, USPS</p><div class="bar" style="margin-top: 10px"><i style="width: 10%; background: var(--c3)"></i></div></div>
+<div class="well" style="padding: 14px; background: var(--brand-soft); border-color: var(--brand-line)"><div class="row sp"><span class="sm md">Shipped</span><span class="tag g">On track</span></div><p class="big" style="margin-top: 8px">674</p><p class="xs m3">52% of today’s orders</p><div class="bar" style="margin-top: 10px; background: rgba(255,255,255,.5)"><i style="width: 52%; background: var(--brand)"></i></div></div>
+</div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px">
+<section class="card" style="overflow: hidden">
+<div class="card-h" style="padding-bottom: 12px"><div><h2>Recent orders</h2><p class="sm m3">Live from all channels</p></div><a class="btn btn-ghost sm" href="Orders.dc.html">All orders<svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<table class="tbl">
+<thead><tr><th>Order</th><th>Customer</th><th>Channel</th><th class="r">Total</th><th>Status</th><th>Scout</th></tr></thead>
+<tbody>
+<tr><td><a class="mono md" href="OrderDetail.dc.html">#OK-48213</a><p class="xs m3">3:36 pm · 3 items</p></td><td><div class="row"><span class="av s a3">PS</span><span class="sm">Priya Shah</span></div></td><td><span class="ch shop">S</span></td><td class="r num md">$248.00</td><td><span class="tag bl"><i></i>Picking</span></td><td><span class="tag ol"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Low risk</span></td></tr>
+<tr><td><span class="mono md">#OK-48212</span><p class="xs m3">3:35 pm · 1 item</p></td><td><div class="row"><span class="av s a4">JT</span><span class="sm">Jordan Taylor</span></div></td><td><span class="ch tik">T</span></td><td class="r num md">$55.00</td><td><span class="tag"><i></i>New</span></td><td><span class="tag ol"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Low risk</span></td></tr>
+<tr><td><span class="mono md">#OK-48210</span><p class="xs m3">3:34 pm · 6 items</p></td><td><div class="row"><span class="av s a5">KW</span><span class="sm">K. Williams</span></div></td><td><span class="ch shop">S</span></td><td class="r num md">$1,190.00</td><td><span class="tag r"><i></i>On hold</span></td><td><span class="tag r"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>Fraud 87</span></td></tr>
+<tr><td><span class="mono md">#AMZ-112-4471</span><p class="xs m3">3:33 pm · 2 items</p></td><td><div class="row"><span class="av s a2">DM</span><span class="sm">David Moore</span></div></td><td><span class="ch amz">a</span></td><td class="r num md">$96.40</td><td><span class="tag v"><i></i>Packing</span></td><td><span class="tag a"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"/></svg>Late risk</span></td></tr>
+<tr><td><span class="mono md">#WH-2093</span><p class="xs m3">3:31 pm · 48 items</p></td><td><div class="row"><span class="av s a6">GM</span><span class="sm">Greenleaf Market</span></div></td><td><span class="ch whl">W</span></td><td class="r num md">$3,240.00</td><td><span class="tag g"><i></i>Ready to ship</span></td><td><span class="tag ol"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Low risk</span></td></tr>
+</tbody>
+</table>
+</section>
+<section class="card">
+<div class="card-h"><div><h2>Live activity</h2><p class="sm m3">Team and automations</p></div><span class="tag g"><i></i>Live</span></div>
+<div class="card-b">
+<div class="fi"><span class="fic o"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><div class="grow"><p class="sm"><b>Scout</b> auto-merged 2 orders for the same address in Austin</p><p class="xs m3">3:37 pm · saved $8.40 in shipping</p></div></div>
+<div class="fi"><span class="fic g"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></span><div class="grow"><p class="sm"><b>UPS</b> picked up 186 parcels from EWR-2</p><p class="xs m3">3:30 pm</p></div></div>
+<div class="fi"><span class="fic bl"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7L12 12l8.7-5M12 22V12"/></svg></span><div class="grow"><p class="sm"><b>Luis R.</b> finished wave W-31 · 42 orders</p><p class="xs m3">3:24 pm · LAX-1</p></div></div>
+<div class="fi"><span class="fic a"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><div class="grow"><p class="sm"><b>Return approved</b> for #OK-47860 by rule “Damaged in transit”</p><p class="xs m3">3:18 pm</p></div></div>
+<div class="fi"><span class="fic r"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></span><div class="grow"><p class="sm"><b>Address issue</b> on #OK-48177: apartment number missing</p><p class="xs m3">3:12 pm · Scout emailed the customer</p></div></div>
+</div>
+</section>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shipments — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 1530px">
+<dc-import name="Rail" active="ship" hint-size="84px,1530px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Shipments</b><span class="xs m3">In transit</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main class="body" style="gap: 18px">
+<div class="phead">
+<div><h1>Shipments</h1><p class="m2" style="margin-top: 4px">Tracking for every parcel across UPS, FedEx, USPS and DHL. Scout predicts delays before carriers report them.</p></div>
+<div class="row wrap"><div class="seg"><span class="on">In transit</span><span>Delivered</span><span>Problems</span></div><button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export</button></div>
+</div>
+<section style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+<div class="card kpi"><span class="lbl">In transit</span><p class="big">3,880</p><p class="xs m3">across 7 regions</p></div>
+<div class="card kpi"><span class="lbl">Out for delivery</span><p class="big">612</p><p class="xs m3">expected by 8 pm local</p></div>
+<div class="card kpi"><span class="lbl">Delivered today</span><p class="big">1,038</p><div class="row"><span class="delta up"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>9%</span><span class="xs m3">vs last Sunday</span></div></div>
+<div class="card kpi" style="border-color: var(--brand-line)"><div class="row sp"><span class="lbl">Predicted late</span><span class="spark" style="width: 20px; height: 20px; border-radius: 6px"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span></div><p class="big">58</p><p class="xs m3">1.5% · 46 in one Texas lane</p></div>
+<div class="card kpi"><span class="lbl">Avg cost per parcel</span><p class="big">$8.12</p><div class="row"><span class="delta up"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>$0.34</span><span class="xs m3">after carrier mix changes</span></div></div>
+</section>
+<div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px">
+<section class="card">
+<div class="card-h"><div><h2>Shipping network</h2><p class="sm m3">Parcels in transit by lane · last 72 hours</p></div><div class="row"><span class="lg"><i style="background: var(--ink-4)"></i>On time</span><span class="lg"><i style="background: var(--amber)"></i>Watch</span><span class="lg"><i style="background: var(--red)"></i>Delayed</span></div></div>
+<div class="card-b"><svg viewBox="0 0 960 520" width="100%" role="img" aria-label="Shipping network: lanes from three warehouses to regions" style="display:block"><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--line-2)"/></pattern></defs><rect width="960" height="520" fill="url(#dots)"/><path d="M150,300 Q150.0,135.0 150,90" fill="none" stroke="var(--ink-4)" stroke-width="3.1" stroke-linecap="round" opacity=".85"/><path d="M150,300 Q120.0,290.0 90,400" fill="none" stroke="var(--ink-4)" stroke-width="4.9" stroke-linecap="round" opacity=".85"/><path d="M150,300 Q230.0,185.0 310,190" fill="none" stroke="var(--ink-4)" stroke-width="2.5" stroke-linecap="round" opacity=".85"/><path d="M470,350 Q445.0,340.0 420,450" fill="none" stroke="var(--red)" stroke-width="3.8" stroke-linecap="round" opacity=".85" stroke-dasharray="6 6"/><path d="M470,350 Q585.0,315.0 700,400" fill="none" stroke="var(--amber)" stroke-width="3.3" stroke-linecap="round" opacity=".85" stroke-dasharray="6 6"/><path d="M470,350 Q525.0,190.0 580,150" fill="none" stroke="var(--ink-4)" stroke-width="3.5" stroke-linecap="round" opacity=".85"/><path d="M800,170 Q840.0,70.0 880,90" fill="none" stroke="var(--ink-4)" stroke-width="4.3" stroke-linecap="round" opacity=".85"/><path d="M800,170 Q690.0,100.0 580,150" fill="none" stroke="var(--ink-4)" stroke-width="3.5" stroke-linecap="round" opacity=".85"/><path d="M800,170 Q750.0,225.0 700,400" fill="none" stroke="var(--amber)" stroke-width="3.3" stroke-linecap="round" opacity=".85" stroke-dasharray="6 6"/><circle cx="150" cy="90" r="9" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/><text x="150" y="115" text-anchor="middle" class="ax" style="font-weight:600;fill:var(--ink-2);font-size:14px">Pacific NW · 410</text><circle cx="90" cy="400" r="13" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/><text x="90" y="429" text-anchor="middle" class="ax" style="font-weight:600;fill:var(--ink-2)">California · 880</text><circle cx="310" cy="190" r="8" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/><text x="310" y="214" text-anchor="middle" class="ax" style="font-weight:600;fill:var(--ink-2)">Mountain · 260</text><circle cx="580" cy="150" r="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/><text x="580" y="176" text-anchor="middle" class="ax" style="font-weight:600;fill:var(--ink-2)">Midwest · 520</text><circle cx="420" cy="450" r="11" fill="var(--red-bg)" stroke="var(--red)" stroke-width="1.5"/><text x="420" y="477" text-anchor="middle" class="ax" style="font-weight:600;fill:var(--ink-2)">Texas · 610</text><circle cx="700" cy="400" r="10" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1.5"/><text x="700" y="426" text-anchor="middle" class="ax" style="font-weight:600;fill:var(--ink-2)">Southeast · 480</text><circle cx="880" cy="90" r="12" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/><text x="880" y="118" text-anchor="middle" class="ax" style="font-weight:600;fill:var(--ink-2)">Northeast · 720</text><rect x="112" y="285" width="76" height="30" rx="10" fill="var(--brand)"/><text x="150" y="305" text-anchor="middle" style="font:700 12px JetBrains Mono, monospace;fill:#1c1917">LAX-1</text><rect x="432" y="335" width="76" height="30" rx="10" fill="var(--brand)"/><text x="470" y="355" text-anchor="middle" style="font:700 12px JetBrains Mono, monospace;fill:#1c1917">DFW-1</text><rect x="762" y="155" width="76" height="30" rx="10" fill="var(--brand)"/><text x="800" y="175" text-anchor="middle" style="font:700 12px JetBrains Mono, monospace;fill:#1c1917">EWR-2</text></svg></div>
+</section>
+<section class="ai">
+<div class="ai-head row sp" style="padding: 12px 16px"><div class="row" style="gap: 10px"><span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><h2>Delay predictions</h2></div><span class="xs m3">Updated 3:30 pm</span></div>
+<div style="padding: 6px 16px 16px">
+<div style="padding: 12px 0; border-bottom: 1px solid var(--line)"><div class="row sp"><span class="sm md">DFW-1 → Texas · UPS Ground</span><span class="tag r">46 parcels</span></div><p class="xs m2" style="margin-top: 4px">Weather backlog at the Dallas hub. 1–2 days late. FedEx Home is unaffected.</p><div class="row" style="margin-top: 8px"><button class="btn btn-pri sm">Switch to FedEx · +$55.20</button><button class="btn btn-ghost sm">Notify customers</button></div></div>
+<div style="padding: 12px 0; border-bottom: 1px solid var(--line)"><div class="row sp"><span class="sm md">EWR-2 → Southeast · USPS</span><span class="tag a">9 parcels</span></div><p class="xs m2" style="margin-top: 4px">Scans stalled 30+ hours in Atlanta. Likely 1 day late.</p><div class="row" style="margin-top: 8px"><button class="btn btn-sec sm">Email 9 customers</button><button class="btn btn-ghost sm">Open claim</button></div></div>
+<div style="padding: 12px 0"><div class="row sp"><span class="sm md">Address risk · 3 parcels</span><span class="tag a">Return likely</span></div><p class="xs m2" style="margin-top: 4px">Carrier flagged “insufficient address”. Scout found corrected addresses for 2.</p><div class="row" style="margin-top: 8px"><button class="btn btn-sec sm">Send corrections</button></div></div>
+</div>
+</section>
+</div>
+<section class="card" style="overflow: hidden">
+<div class="card-h" style="padding-bottom: 12px"><div><h2>Carrier scorecard</h2><p class="sm m3">Last 30 days · Scout score weights on-time, cost and claims</p></div><span class="tag o"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg>Scout suggests shifting 12% of Texas volume to FedEx</span></div>
+<table class="tbl">
+<thead><tr><th>Carrier</th><th class="r">Parcels</th><th class="r">Share</th><th class="r">On time</th><th class="r">Avg transit</th><th class="r">Avg cost</th><th class="r">Claims</th><th style="width: 220px">Scout score</th></tr></thead>
+<tbody>
+<tr><td class="b">UPS</td><td class="r num">18,420</td><td class="r num m2">47%</td><td class="r num">96.1%</td><td class="r num">2.4 days</td><td class="r num">$8.40</td><td class="r num">0.3%</td><td><div class="row"><div class="bar grow"><i style="width: 82%; background: var(--brand)"></i></div><span class="sm b num">82</span></div></td></tr>
+<tr><td class="b">FedEx</td><td class="r num">9,860</td><td class="r num m2">25%</td><td class="r num pos md">98.4%</td><td class="r num">2.1 days</td><td class="r num">$9.10</td><td class="r num">0.2%</td><td><div class="row"><div class="bar grow"><i style="width: 88%; background: var(--brand)"></i></div><span class="sm b num">88</span></div></td></tr>
+<tr><td class="b">USPS</td><td class="r num">8,740</td><td class="r num m2">22%</td><td class="r num">93.8%</td><td class="r num">3.2 days</td><td class="r num pos md">$6.20</td><td class="r num neg md">0.9%</td><td><div class="row"><div class="bar grow"><i style="width: 71%; background: var(--brand)"></i></div><span class="sm b num">71</span></div></td></tr>
+<tr><td class="b">DHL eCommerce</td><td class="r num">2,210</td><td class="r num m2">6%</td><td class="r num">91.2%</td><td class="r num">4.6 days</td><td class="r num">$5.80</td><td class="r num">0.6%</td><td><div class="row"><div class="bar grow"><i style="width: 64%; background: var(--brand)"></i></div><span class="sm b num">64</span></div></td></tr>
+</tbody>
+</table>
+</section>
+<section class="card" style="overflow: hidden">
+<div class="card-h" style="padding-bottom: 12px"><h2>Recent shipments</h2><div class="inp ph" style="height: 32px; width: 260px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg>Tracking number or order</div></div>
+<table class="tbl">
+<thead><tr><th>Tracking</th><th>Order</th><th>Destination</th><th>Carrier</th><th style="width: 260px">Progress</th><th>ETA</th><th>Scout</th></tr></thead>
+<tbody>
+<tr><td class="mono sm">1Z 84F 2W0 31 4471 8820</td><td class="mono sm md">#OK-48102</td><td class="sm">Austin, TX</td><td class="sm b">UPS</td><td><div class="sbar" style="height: 6px"><i style="flex: 1; background: var(--brand)"></i><i style="flex: 1; background: var(--brand)"></i><i style="flex: 1; background: var(--line-2)"></i><i style="flex: 1; background: var(--line-2)"></i></div><p class="xs m3" style="margin-top: 4px">At Dallas hub · 31 h</p></td><td class="sm">Dec 8</td><td><span class="tag r">Late · Dec 10</span></td></tr>
+<tr><td class="mono sm">7749 1180 3372</td><td class="mono sm md">#OK-48090</td><td class="sm">Denver, CO</td><td class="sm b">FedEx</td><td><div class="sbar" style="height: 6px"><i style="flex: 1; background: var(--brand)"></i><i style="flex: 1; background: var(--brand)"></i><i style="flex: 1; background: var(--brand)"></i><i style="flex: 1; background: var(--line-2)"></i></div><p class="xs m3" style="margin-top: 4px">Out for delivery</p></td><td class="sm">Today</td><td><span class="tag g">On time</span></td></tr>
+<tr><td class="mono sm">9400 1118 9922 3948 2201</td><td class="mono sm md">#TT-90244</td><td class="sm">Atlanta, GA</td><td class="sm b">USPS</td><td><div class="sbar" style="height: 6px"><i style="flex: 1; background: var(--brand)"></i><i style="flex: 1; background: var(--brand)"></i><i style="flex: 1; background: var(--line-2)"></i><i style="flex: 1; background: var(--line-2)"></i></div><p class="xs m3" style="margin-top: 4px">No scan for 30 h</p></td><td class="sm">Dec 8</td><td><span class="tag a">Watch</span></td></tr>
+<tr><td class="mono sm">1Z 84F 2W0 31 4469 1032</td><td class="mono sm md">#WH-2081</td><td class="sm">Portland, OR</td><td class="sm b">UPS</td><td><div class="sbar" style="height: 6px"><i style="flex: 1; background: var(--green)"></i><i style="flex: 1; background: var(--green)"></i><i style="flex: 1; background: var(--green)"></i><i style="flex: 1; background: var(--green)"></i></div><p class="xs m3" style="margin-top: 4px">Delivered 11:42 am · signed</p></td><td class="sm">Delivered</td><td><span class="tag g">Early</span></td></tr>
+</tbody>
+</table>
+</section>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1530}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

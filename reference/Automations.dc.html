@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automations — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 1130px">
+<dc-import name="Rail" active="automate" hint-size="84px,1130px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Automations</b><span class="xs m3">Rules</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main class="body" style="gap: 18px">
+<div class="phead">
+<div><h1>Automations</h1><p class="m2" style="margin-top: 4px"><b style="color: var(--ink)">{{activeCount}} rules</b> running. Describe a rule in plain English and Scout builds it, or start from a suggestion.</p></div>
+<div class="row wrap"><button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"/></svg>Run history</button><button class="btn btn-pri"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New rule</button></div>
+</div>
+<div class="ai row" style="padding: 10px 10px 10px 16px; gap: 12px">
+<span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span>
+<p class="grow m3" style="font-size: 14px">e.g. “When a wholesale order is over $5,000, require approval from Andre before it ships”</p>
+<button class="btn btn-ink sm">Build rule</button>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start">
+<section class="col" style="gap: 12px">
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
+<div class="card" style="padding: 16px 18px">
+<div class="row" style="gap: 12px">
+<span class="fic" style="width: 34px; height: 34px; border-radius: 10px; box-shadow: none; border: 1px solid var(--line)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span>
+<div class="grow"><div class="row"><p class="md">{{r.name}}</p><sc-if value="{{r.byScout}}" hint-placeholder-val="{{ false }}"><span class="tag o"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg>Suggested by Scout</span></sc-if></div><p class="xs m3">Created by {{r.by}} · {{r.runs}} runs · {{r.saved}}</p></div>
+<span class="{{r.stCls}}"><i></i>{{r.state}}</span>
+<button class="{{r.swCls}}" role="switch" aria-checked="{{r.pressed}}" aria-label="Turn rule on or off" onClick="{{r.toggle}}" style="border: 0; cursor: pointer"></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px">
+<div class="well" style="padding: 10px 12px"><p class="cap">When</p><p class="sm" style="margin-top: 2px">{{r.when}}</p></div>
+<div class="well" style="padding: 10px 12px"><p class="cap">If</p><p class="sm" style="margin-top: 2px">{{r.cond}}</p></div>
+<div class="well" style="padding: 10px 12px; border-color: var(--brand-line); background: var(--brand-soft)"><p class="cap" style="color: var(--brand-text)">Then</p><p class="sm" style="margin-top: 2px">{{r.then}}</p></div>
+</div>
+</div>
+</sc-for>
+</section>
+<aside class="col" style="gap: 16px">
+<div class="ai">
+<div class="ai-head row" style="padding: 12px 16px; gap: 10px"><span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><h2>Scout noticed you repeat these</h2></div>
+<div style="padding: 4px 16px 16px">
+<sc-for list="{{sugg}}" as="s" hint-placeholder-count="3">
+<div style="padding: 14px 0; border-bottom: 1px solid var(--line)"><p class="sm md">{{s.title}}</p><p class="xs m2" style="margin-top: 4px">{{s.why}}</p><div class="row sp" style="margin-top: 10px"><span class="xs pos md">{{s.est}}</span><div class="row"><button class="btn btn-ghost sm">Dismiss</button><button class="btn btn-pri sm" onClick="{{s.add}}">Add rule</button></div></div></div>
+</sc-for>
+<sc-if value="{{hasAdded}}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--green-bg); color: var(--green)"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="sm md">{{addedL}}</span></div></sc-if>
+</div>
+</div>
+<div class="card" style="padding: 16px 18px">
+<h2>This month</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px">
+<div><p class="big" style="font-size: 22px">38,418</p><p class="xs m3">automated actions</p></div>
+<div><p class="big" style="font-size: 22px">96 h</p><p class="xs m3">of manual work saved</p></div>
+<div><p class="big" style="font-size: 22px">$23.4K</p><p class="xs m3">saved or protected</p></div>
+<div><p class="big" style="font-size: 22px">0.2%</p><p class="xs m3">actions undone by the team</p></div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1130}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    const st = this.state || {};
+    const on = st.on || { r1: true, r2: true, r3: true, r4: false, r5: true };
+    const added = st.added || {};
+    const set = (o) => this.setState(o);
+    const R = [
+      { id: 'r1', name: 'Hold high-risk orders', when: 'Order created', cond: 'Scout fraud score ≥ 70', then: 'Hold order · notify #ops-alerts', runs: '1,284', saved: '$18,240 chargebacks avoided', by: 'Scout', icon: 'alert' },
+      { id: 'r2', name: 'Route to the closest warehouse with stock', when: 'Order paid', cond: 'All items in stock at one warehouse', then: 'Assign that warehouse · choose cheapest on-time carrier', runs: '36,102', saved: '1.2 days faster delivery', by: 'Maya J.', icon: 'route' },
+      { id: 'r3', name: 'Merge orders to the same address', when: 'Order paid', cond: 'Another open order to the same address within 2 h', then: 'Merge shipments', runs: '612', saved: '$5,140 shipping saved', by: 'Scout', icon: 'box' },
+      { id: 'r4', name: 'Switch carrier when a delay is predicted', when: 'Scout predicts late delivery', cond: 'Order not yet shipped · alternative costs < $3 more', then: 'Change carrier · email customer', runs: '0', saved: 'Paused while testing', by: 'Maya J.', icon: 'truck' },
+      { id: 'r5', name: 'Auto-approve damaged-item returns', when: 'Return requested', cond: 'Reason “damaged” · photo confirms damage · under $100', then: 'Approve · send replacement', runs: '420', saved: '3.1 h of review per week', by: 'Andre N.', icon: 'return' }
+    ];
+    const S = [
+      { id: 's1', title: 'Add double-wall boxes for candles shipped USPS', why: 'You marked 22 damage claims this month for the same SKU, carrier and box.', est: 'Prevents ~20 claims a month' },
+      { id: 's2', title: 'Tag TikTok orders with a creator code as “Creator rush”', why: 'You manually moved 38 of these into a priority wave this week.', est: 'Saves ~2 h a week' },
+      { id: 's3', title: 'Ask for a unit number when the address is a multi-unit building', why: '41 address fixes this week, 29 were missing apartment numbers.', est: 'Fewer returned parcels' }
+    ];
+    return {
+      rules: R.map((r) => ({ ...r, swCls: on[r.id] ? 'sw on' : 'sw', state: on[r.id] ? 'Active' : 'Paused', stCls: on[r.id] ? 'tag g' : 'tag', pressed: on[r.id] ? 'true' : 'false', toggle: () => set({ on: { ...on, [r.id]: !on[r.id] } }), byScout: r.by === 'Scout' })),
+      sugg: S.filter((s) => !added[s.id]).map((s) => ({ ...s, add: () => set({ added: { ...added, [s.id]: true } }) })),
+      activeCount: Object.values(on).filter(Boolean).length, addedCount: Object.values(added).filter(Boolean).length,
+      hasAdded: Object.values(added).some(Boolean), addedL: Object.values(added).filter(Boolean).length + ' new rule(s) added as drafts'
+    };
+  }
+
+}
+</script>
+</body>
+</html>

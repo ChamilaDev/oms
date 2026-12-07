@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orders — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 1080px">
+<dc-import name="Rail" active="orders" hint-size="84px,1080px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Orders</b><span class="xs m3">All orders</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main class="body" style="gap: 16px; position: relative; flex: 1">
+<div class="phead">
+<div><h1>Orders</h1><p class="m2" style="margin-top: 4px">Every order from Shopify, Amazon, TikTok Shop, wholesale and your stores, in one queue.</p></div>
+<div class="row wrap"><button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></svg>Import</button><button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export</button><button class="btn btn-pri"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create order</button></div>
+</div>
+<div class="tabs"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="7"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}} <span class="ct">{{t.count}}</span></button></sc-for></div>
+
+<div class="ai row" style="padding: 8px 8px 8px 14px; gap: 12px">
+<span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span>
+<p class="grow" style="font-size: 14px">Amazon orders over $200 not shipped within 2 days<span style="display: inline-block; width: 2px; height: 16px; background: var(--brand); vertical-align: -3px; margin-left: 2px"></span></p>
+<span class="chip" style="height: 26px">Channel: Amazon</span><span class="chip" style="height: 26px">Total &gt; $200</span><span class="chip" style="height: 26px">Unshipped &gt; 48h</span>
+<button class="btn btn-ink sm">Apply</button>
+</div>
+<div class="row wrap" style="gap: 8px">
+<span class="cap" style="margin-right: 4px">Smart views</span>
+<sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button class="{{v.cls}}" onClick="{{v.pick}}"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg>{{v.label}} <b>{{v.n}}</b></button></sc-for>
+<span class="grow"></span>
+<span class="chip"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>All channels<svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+<span class="chip"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35L12 3zM6 18h12M6 14h12"/></svg>All warehouses<svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+<span class="chip dash"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Filter</span>
+<button class="btn btn-ghost sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12M3 12h8M3 17h4M17 8v12M14 17l3 3 3-3"/></svg>Newest</button>
+</div>
+
+<div class="gt" role="table" aria-label="Orders" style="--cols: 44px 1.25fr 1.4fr 70px 50px 100px 100px 130px 90px 120px 100px">
+<div class="gr gh" role="row"><span class="cb"></span><span>Order</span><span>Customer</span><span>Channel</span><span class="r">Items</span><span class="r">Total</span><span>Payment</span><span>Status</span><span>Warehouse</span><span>Promise</span><span>Scout risk</span></div>
+<sc-for list="{{rows}}" as="o" hint-placeholder-count="10">
+<div class="gr {{o.rowCls}}" role="row">
+<button class="{{o.cbCls}}" aria-label="Select order" onClick="{{o.toggle}}" style="cursor: pointer; padding: 0"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></button>
+<div><a class="mono md" href="OrderDetail.dc.html">{{o.id}}</a><p class="xs m3">{{o.when}}</p></div>
+<div class="row"><span class="{{o.av}}">{{o.ini}}</span><span class="sm ell">{{o.cust}}</span></div>
+<span><span class="ch {{o.ch}}">{{o.chL}}</span></span>
+<span class="r num sm">{{o.items}}</span>
+<span class="r num md">{{o.totalL}}</span>
+<span class="sm m2">{{o.pay}}</span>
+<span><span class="{{o.stCls}}"><i></i>{{o.status}}</span></span>
+<span class="sm mono m2">{{o.wh}}</span>
+<span class="{{o.lateCls}}">{{o.promiseL}}</span>
+<span><span class="{{o.riskCls}}">{{o.riskL}}</span></span>
+</div>
+</sc-for>
+<div class="row sp" style="padding: 12px 18px; border-top: 1px solid var(--line); background: var(--sunken)"><span class="sm m3">Showing {{count}} of 1,284 today</span><div class="row"><button class="btn btn-sec sm" aria-label="Previous page"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="sm m2" style="padding: 0 6px">Page 1 of 52</span><button class="btn btn-sec sm" aria-label="Next page"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+</div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<div class="row" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); gap: 4px; padding: 6px 6px 6px 16px; border-radius: 14px; background: var(--ink); color: var(--surface); box-shadow: var(--pop)">
+<span class="sm b" style="margin-right: 10px">{{selLabel}}</span>
+<button class="btn sm" style="background: transparent; color: inherit"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>Print labels</button>
+<button class="btn sm" style="background: transparent; color: inherit"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7L12 12l8.7-5M12 22V12"/></svg>Create wave</button>
+<button class="btn sm" style="background: transparent; color: inherit"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35L12 3zM6 18h12M6 14h12"/></svg>Move warehouse</button>
+<button class="btn btn-pri sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg>Ask Scout</button>
+<button class="btn sm" style="background: transparent; color: inherit; padding: 0 8px" aria-label="Clear selection" onClick="{{clearSel}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+</sc-if>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    const st = this.state || {};
+    const tab = st.tab || 'All';
+    const view = st.view || null;
+    const sel = st.sel || {};
+    const set = (o) => this.setState(o);
+    const O = [
+      { id: '#OK-48213', when: 'Today, 3:36 pm', cust: 'Priya Shah', ini: 'PS', av: 'av s a3', ch: 'shop', chL: 'S', items: 3, total: 248.00, status: 'Picking', pay: 'Paid', wh: 'LAX-1', promise: 'Dec 9', risk: 4, late: false },
+      { id: '#OK-48212', when: 'Today, 3:35 pm', cust: 'Jordan Taylor', ini: 'JT', av: 'av s a4', ch: 'tik', chL: 'T', items: 1, total: 55.00, status: 'New', pay: 'Paid', wh: 'LAX-1', promise: 'Dec 10', risk: 6, late: false },
+      { id: '#OK-48210', when: 'Today, 3:34 pm', cust: 'K. Williams', ini: 'KW', av: 'av s a5', ch: 'shop', chL: 'S', items: 6, total: 1190.00, status: 'On hold', pay: 'Authorized', wh: 'EWR-2', promise: 'Dec 9', risk: 87, late: false },
+      { id: '#AMZ-112-4471', when: 'Today, 3:33 pm', cust: 'David Moore', ini: 'DM', av: 'av s a2', ch: 'amz', chL: 'a', items: 2, total: 96.40, status: 'Packing', pay: 'Paid', wh: 'DFW-1', promise: 'Dec 8', risk: 9, late: true },
+      { id: '#WH-2093', when: 'Today, 3:31 pm', cust: 'Greenleaf Market', ini: 'GM', av: 'av s a6', ch: 'whl', chL: 'W', items: 48, total: 3240.00, status: 'Ready to ship', pay: 'Net 30', wh: 'EWR-2', promise: 'Dec 11', risk: 2, late: false },
+      { id: '#OK-48207', when: 'Today, 3:28 pm', cust: 'Emma Lopez', ini: 'EL', av: 'av s', ch: 'shop', chL: 'S', items: 2, total: 132.00, status: 'Packing', pay: 'Paid', wh: 'DFW-1', promise: 'Dec 8', risk: 11, late: true },
+      { id: '#TT-90311', when: 'Today, 3:26 pm', cust: 'Aaliyah Brooks', ini: 'AB', av: 'av s a4', ch: 'tik', chL: 'T', items: 2, total: 92.00, status: 'New', pay: 'Paid', wh: 'LAX-1', promise: 'Dec 10', risk: 7, late: false },
+      { id: '#OK-48201', when: 'Today, 3:19 pm', cust: 'Noah Kim', ini: 'NK', av: 'av s a2', ch: 'shop', chL: 'S', items: 4, total: 412.50, status: 'Shipped', pay: 'Paid', wh: 'LAX-1', promise: 'Dec 9', risk: 3, late: false },
+      { id: '#OK-48196', when: 'Today, 3:11 pm', cust: 'Samir Haddad', ini: 'SH', av: 'av s a3', ch: 'shop', chL: 'S', items: 5, total: 860.00, status: 'On hold', pay: 'Authorized', wh: 'LAX-1', promise: 'Dec 9', risk: 74, late: false },
+      { id: '#POS-7731', when: 'Today, 2:58 pm', cust: 'Walk-in · SoHo', ini: 'WI', av: 'av s a6', ch: 'pos', chL: 'R', items: 1, total: 68.00, status: 'Delivered', pay: 'Paid', wh: 'Store', promise: '—', risk: 0, late: false },
+      { id: '#AMZ-112-4402', when: 'Today, 2:44 pm', cust: 'Chris Allen', ini: 'CA', av: 'av s a5', ch: 'amz', chL: 'a', items: 1, total: 64.00, status: 'Shipped', pay: 'Paid', wh: 'DFW-1', promise: 'Dec 9', risk: 5, late: true }
+    ];
+    const tone = { 'New': 'tag', 'Picking': 'tag bl', 'Packing': 'tag v', 'Ready to ship': 'tag g', 'Shipped': 'tag o', 'Delivered': 'tag g', 'On hold': 'tag r' };
+    const tabs = ['All', 'New', 'Picking', 'Packing', 'Ready to ship', 'Shipped', 'On hold'];
+    const counts = { 'All': 1284, 'New': 214, 'Picking': 168, 'Packing': 96, 'Ready to ship': 132, 'Shipped': 674, 'On hold': 23 };
+    let list = O.filter((o) => tab === 'All' || o.status === tab || (tab === 'Shipped' && o.status === 'Delivered'));
+    if (view === 'late') list = list.filter((o) => o.late);
+    if (view === 'risk') list = list.filter((o) => o.risk >= 50);
+    if (view === 'big') list = list.filter((o) => o.total >= 500);
+    const nSel = Object.values(sel).filter(Boolean).length;
+    const views = [['late', 'Likely to ship late', '3'], ['risk', 'High fraud risk', '11'], ['big', 'Orders over $500', '42']];
+    return {
+      tabs: tabs.map((t) => ({ label: t, count: counts[t].toLocaleString('en-US'), cls: t === tab ? 'on' : '', pick: () => set({ tab: t }) })),
+      views: views.map(([k, l, n]) => ({ label: l, n, cls: view === k ? 'chip on' : 'chip ai', pick: () => set({ view: view === k ? null : k }) })),
+      rows: list.map((o) => ({ ...o, totalL: '$' + o.total.toLocaleString('en-US', { minimumFractionDigits: 2 }), stCls: tone[o.status], rowCls: sel[o.id] ? 'sel' : '',
+        cbCls: sel[o.id] ? 'cb on' : 'cb', toggle: () => set({ sel: { ...sel, [o.id]: !sel[o.id] } }),
+        riskCls: o.risk >= 70 ? 'tag r' : (o.risk >= 50 ? 'tag a' : 'tag ol'), riskL: o.risk >= 50 ? 'Fraud ' + o.risk : 'Low ' + o.risk,
+        lateCls: o.late ? 'sm warn md' : 'sm m2', promiseL: o.late ? o.promise + ' · at risk' : o.promise })),
+      count: list.length, nSel, hasSel: nSel > 0, selLabel: nSel + ' selected', clearSel: () => set({ sel: {} }),
+      hasView: !!view, clearView: () => set({ view: null })
+    };
+  }
+
+}
+</script>
+</body>
+</html>

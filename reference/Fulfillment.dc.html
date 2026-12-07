@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fulfillment — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 990px">
+<dc-import name="Rail" active="fulfil" hint-size="84px,990px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Fulfillment</b><span class="xs m3">LAX-1 · Los Angeles</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main class="body" style="gap: 18px">
+<div class="phead">
+<div><h1>Fulfillment</h1><p class="m2" style="margin-top: 4px">Waves, picking and packing at <b style="color: var(--ink)">LAX-1 · Los Angeles</b>. Carrier pickup at 5:00 pm, in 1 h 20 min.</p></div>
+<div class="row wrap"><div class="seg"><span class="on">LAX-1</span><span>EWR-2</span><span>DFW-1</span></div><button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>Print pick lists</button><button class="btn btn-pri"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New wave</button></div>
+</div>
+
+<section style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+<div class="card kpi"><span class="lbl">To ship before pickup</span><p class="big">296</p><div class="bar"><i style="width: 61%; background: var(--brand)"></i></div><p class="xs m3">181 done · 115 to go</p></div>
+<div class="card kpi"><span class="lbl">Pick rate</span><p class="big">94 / h</p><div class="row"><span class="delta up"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>12%</span><span class="xs m3">vs yesterday</span></div></div>
+<div class="card kpi"><span class="lbl">Pack rate</span><p class="big">71 / h</p><div class="row"><span class="delta dn"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>8%</span><span class="xs m3">bottleneck</span></div></div>
+<div class="card kpi"><span class="lbl">Pick accuracy</span><p class="big">99.6%</p><p class="xs m3">2 mis-picks caught at packing</p></div>
+<div class="card kpi"><span class="lbl">On shift</span><p class="big">14</p><div class="stack"><span class="av s">LR</span><span class="av s a2">AN</span><span class="av s a3">TB</span><span class="av s a4">JC</span><span class="av s a5">+10</span></div></div>
+</section>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start">
+<div class="kb">
+<div class="kcol">
+<div class="row sp" style="padding: 2px 4px"><div class="row"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--ink-4)"></span><span class="sm b">Queued</span><span class="xs m3">3 waves</span></div><button class="icb" style="width: 26px; height: 26px" aria-label="Add"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="kcard" style="border-color: var(--brand-line); background: var(--brand-soft)"><div class="row sp"><span class="mono sm b">W-34</span><span class="tag o"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg>Scout plan</span></div><p class="sm">TikTok Shop rush · Ember candle sets</p><div class="row sp xs m3"><span>52 orders · 64 units</span><span>Zone D</span></div><div class="row sp"><span class="xs md">Est. 38 min</span><button class="btn btn-pri sm">Release</button></div></div>
+<div class="kcard"><div class="row sp"><span class="mono sm b">W-35</span><span class="tag ol">Single-item</span></div><p class="sm">Shopify · single-unit orders</p><div class="row sp xs m3"><span>41 orders · 41 units</span><span>Zones A–C</span></div><div class="row sp"><span class="xs md">Est. 34 min</span><button class="btn btn-sec sm">Release</button></div></div>
+<div class="kcard"><div class="row sp"><span class="mono sm b">W-36</span><span class="tag ol">Multi-item</span></div><p class="sm">Mixed channels · 2+ items</p><div class="row sp xs m3"><span>22 orders · 71 units</span><span>All zones</span></div><div class="row sp"><span class="xs md">Est. 46 min</span><button class="btn btn-sec sm">Release</button></div></div>
+</div>
+<div class="kcol">
+<div class="row sp" style="padding: 2px 4px"><div class="row"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--blue)"></span><span class="sm b">Picking</span><span class="xs m3">2 waves</span></div></div>
+<div class="kcard"><div class="row sp"><span class="mono sm b">W-32</span><div class="stack"><span class="av s">LR</span><span class="av s a2">AN</span></div></div><p class="sm">Shopify + Amazon · zone A</p><div class="bar"><i style="width: 72%; background: var(--blue)"></i></div><div class="row sp xs m3"><span>31 of 43 orders</span><span>12 min left</span></div></div>
+<div class="kcard"><div class="row sp"><span class="mono sm b">W-33</span><div class="stack"><span class="av s a3">TB</span></div></div><p class="sm">Wholesale · Greenleaf, Harbor Goods</p><div class="bar"><i style="width: 35%; background: var(--blue)"></i></div><div class="row sp xs m3"><span>3 of 8 orders · 112 units</span><span>28 min left</span></div></div>
+</div>
+<div class="kcol">
+<div class="row sp" style="padding: 2px 4px"><div class="row"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--violet)"></span><span class="sm b">Packing</span><span class="xs m3">96</span></div><span class="tag a">8 late</span></div>
+<div class="kcard"><div class="row sp"><span class="sm b">Station 1</span><span class="tag g"><i></i>Active</span></div><div class="row sp xs m3"><span>Jade C. · W-31</span><span>18 / h</span></div></div>
+<div class="kcard"><div class="row sp"><span class="sm b">Station 2</span><span class="tag g"><i></i>Active</span></div><div class="row sp xs m3"><span>Omar F. · W-31</span><span>21 / h</span></div></div>
+<div class="kcard"><div class="row sp"><span class="sm b">Station 3</span><span class="tag a"><i></i>Slow</span></div><div class="row sp xs m3"><span>Ben K. · W-30</span><span>11 / h</span></div><p class="xs warn md">Label printer jammed twice</p></div>
+<div class="kcard" style="border-style: dashed; background: transparent; box-shadow: none"><div class="row sp"><span class="sm b m3">Station 4</span><span class="tag"><i></i>Idle</span></div><p class="xs m3">Open it to clear the backlog by 4:40 pm</p></div>
+</div>
+<div class="kcol">
+<div class="row sp" style="padding: 2px 4px"><div class="row"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--green)"></span><span class="sm b">Ready to ship</span><span class="xs m3">132</span></div></div>
+<div class="kcard"><div class="row sp"><span class="b sm">UPS</span><span class="xs m3">Pickup 5:00 pm</span></div><div class="row sp"><span class="big" style="font-size: 20px">74</span><span class="xs m3">parcels · 3 pallets</span></div><div class="bar"><i style="width: 100%; background: var(--green)"></i></div></div>
+<div class="kcard"><div class="row sp"><span class="b sm">USPS</span><span class="xs m3">Pickup 4:30 pm</span></div><div class="row sp"><span class="big" style="font-size: 20px">41</span><span class="xs m3">parcels · 2 sacks</span></div><div class="bar"><i style="width: 100%; background: var(--green)"></i></div></div>
+<div class="kcard"><div class="row sp"><span class="b sm">FedEx</span><span class="xs m3">Pickup 5:30 pm</span></div><div class="row sp"><span class="big" style="font-size: 20px">17</span><span class="xs m3">parcels</span></div><div class="bar"><i style="width: 100%; background: var(--green)"></i></div></div>
+</div>
+</div>
+
+<aside class="col" style="gap: 16px">
+<div class="ai">
+<div class="ai-head row" style="padding: 12px 16px; gap: 10px"><span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><h2>Scout wave plan</h2></div>
+<div style="padding: 16px">
+<p class="sm">I grouped the 115 orders still to ship into <b>3 waves</b> by zone and item count, so pickers walk less and the TikTok rush ships first.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px">
+<div class="well" style="padding: 12px"><p class="lbl">Walking saved</p><p class="big" style="font-size: 20px">1 h 40 m</p></div>
+<div class="well" style="padding: 12px"><p class="lbl">Finish by</p><p class="big" style="font-size: 20px">4:46 pm</p><p class="xs pos md">14 min before pickup</p></div>
+</div>
+<div class="col" style="gap: 8px; margin-top: 14px">
+<div class="row sm" style="gap: 8px; align-items: flex-start"><span class="bt" style="margin-top: 2px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Release W-34 now; it holds the oldest TikTok orders</div>
+<div class="row sm" style="gap: 8px; align-items: flex-start"><span class="bt" style="margin-top: 2px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Open packing station 4 and move Ana there after W-32</div>
+<div class="row sm" style="gap: 8px; align-items: flex-start"><span class="bt" style="margin-top: 2px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Swap station 3’s label printer (2 jams in 30 min)</div>
+</div>
+<button class="btn btn-pri" style="width: 100%; margin-top: 16px">Apply plan</button>
+</div>
+</div>
+<div class="card">
+<div class="card-h"><h2>Pickers</h2><span class="xs m3">units / hour</span></div>
+<div class="card-b col" style="gap: 12px">
+<div class="row" style="gap: 10px"><span class="av s">LR</span><span class="sm grow">Luis R.</span><div class="bar" style="width: 90px"><i style="width: 92%; background: var(--brand)"></i></div><span class="sm num md" style="width: 30px; text-align: right">118</span></div>
+<div class="row" style="gap: 10px"><span class="av s a2">AN</span><span class="sm grow">Ana N.</span><div class="bar" style="width: 90px"><i style="width: 84%; background: var(--brand)"></i></div><span class="sm num md" style="width: 30px; text-align: right">107</span></div>
+<div class="row" style="gap: 10px"><span class="av s a3">TB</span><span class="sm grow">Tyrone B.</span><div class="bar" style="width: 90px"><i style="width: 70%; background: var(--brand)"></i></div><span class="sm num md" style="width: 30px; text-align: right">89</span></div>
+<div class="row" style="gap: 10px"><span class="av s a4">JC</span><span class="sm grow">Jin C.</span><div class="bar" style="width: 90px"><i style="width: 61%; background: var(--brand)"></i></div><span class="sm num md" style="width: 30px; text-align: right">78</span></div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":990}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

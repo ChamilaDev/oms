@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customers — Conduit</title>
+<link rel="stylesheet" href="./cd.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="cd app {{themeClass}}" style="min-height: 940px">
+<dc-import name="Rail" active="customers" hint-size="84px,940px"></dc-import>
+<div class="main">
+<header class="top">
+<div class="col" style="gap: 0"><b style="font-size: 16px; letter-spacing: -.02em">Customers</b><span class="xs m3">All customers</span></div>
+<div class="grow"></div>
+<div class="ask"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg><span class="grow">Ask Scout or search orders, SKUs, customers…</span><span class="k">⌘ K</span></div>
+<div class="grow"></div>
+<button class="btn btn-sec sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Today<span class="m3" style="font-weight: 500">· Dec 6</span><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="icb" aria-label="Switch theme"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icb" aria-label="Notifications"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot-n"></span></button>
+<span class="av l a2" style="margin-left: 2px">MJ</span>
+</header>
+<main class="body" style="gap: 18px">
+<div class="phead">
+<div><h1>Customers</h1><p class="m2" style="margin-top: 4px">48,210 customers across every channel, matched into one profile by email, phone and address.</p></div>
+<div class="row wrap"><button class="btn btn-sec"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export</button><button class="btn btn-pri"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add customer</button></div>
+</div>
+<div class="row" style="gap: 10px"><span class="spark"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span><span class="sm md">Segments Scout keeps up to date</span></div>
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+<div class="card kpi" style="border-color: var(--brand-line); background: var(--brand-soft)"><div class="row sp"><span class="lbl" style="color: var(--brand-text)">VIP</span><span class="tag o">Selected</span></div><p class="big">1,240</p><p class="xs m2">Top 3% by spend · 31% of revenue</p></div>
+<div class="card kpi"><div class="row sp"><span class="lbl">Likely to churn</span><span class="tag r">+140 this week</span></div><p class="big">3,860</p><p class="xs m3">Usually reorder every 60 days, now at 90+</p></div>
+<div class="card kpi"><div class="row sp"><span class="lbl">Ready to reorder</span><span class="tag g">Opportunity</span></div><p class="big">2,115</p><p class="xs m3">Candle buyers due a refill within 14 days</p></div>
+<div class="card kpi"><div class="row sp"><span class="lbl">Wholesale accounts</span><span class="tag bl">B2B</span></div><p class="big">86</p><p class="xs m3">$412K this year · 4 overdue invoices</p></div>
+</section>
+<div class="row wrap" style="gap: 8px"><div class="inp ph" style="height: 34px; width: 280px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg>Name, email, phone or order</div><span class="chip on">VIP</span><span class="chip"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Any channel<svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><span class="chip"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>Any location<svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><span class="chip dash"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Filter</span><span class="grow"></span><button class="btn btn-ghost sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12M3 12h8M3 17h4M17 8v12M14 17l3 3 3-3"/></svg>Lifetime value</button></div>
+<section class="tw">
+<table class="tbl">
+<thead><tr><th>Customer</th><th>Channels</th><th class="r">Orders</th><th class="r">Lifetime value</th><th>Last order</th><th>Scout: next order</th><th>Churn risk</th><th></th></tr></thead>
+<tbody>
+<tr><td><div class="row" style="gap: 10px"><span class="av l a3">PS</span><div><p class="md">Priya Shah</p><p class="xs m3">Pasadena, CA · since 2023</p></div></div></td><td><div class="row" style="gap: 4px"><span class="ch shop">S</span><span class="ch pos">R</span></div></td><td class="r num">7</td><td class="r num md">$1,420</td><td class="sm m2">Today</td><td class="sm">Late Feb · <span class="m3">bedding refresh</span></td><td><span class="tag g">Low</span></td><td class="r"><button class="icb" aria-label="More"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></button></td></tr>
+<tr><td><div class="row" style="gap: 10px"><span class="av l a2">EC</span><div><p class="md">Ethan Cole</p><p class="xs m3">Brooklyn, NY · since 2022</p></div></div></td><td><div class="row" style="gap: 4px"><span class="ch shop">S</span><span class="ch amz">a</span></div></td><td class="r num">14</td><td class="r num md">$2,860</td><td class="sm m2">Nov 18</td><td class="sm">Dec 12 · <span class="m3">candle refill</span></td><td><span class="tag g">Low</span></td><td class="r"><button class="icb" aria-label="More"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></button></td></tr>
+<tr><td><div class="row" style="gap: 10px"><span class="av l a4">GM</span><div><p class="md">Grace Morgan</p><p class="xs m3">Austin, TX · since 2021</p></div></div></td><td><div class="row" style="gap: 4px"><span class="ch shop">S</span></div></td><td class="r num">11</td><td class="r num md">$2,190</td><td class="sm m2">Aug 30</td><td class="sm warn md">Overdue by 38 days</td><td><span class="tag r">High</span></td><td class="r"><button class="btn btn-soft sm"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg>Win back</button></td></tr>
+<tr><td><div class="row" style="gap: 10px"><span class="av l a5">DR</span><div><p class="md">Daniel Reyes</p><p class="xs m3">Seattle, WA · since 2024</p></div></div></td><td><div class="row" style="gap: 4px"><span class="ch tik">T</span><span class="ch shop">S</span></div></td><td class="r num">6</td><td class="r num md">$1,310</td><td class="sm m2">Dec 2</td><td class="sm">Jan 8 · <span class="m3">throws</span></td><td><span class="tag g">Low</span></td><td class="r"><button class="icb" aria-label="More"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></button></td></tr>
+<tr><td><div class="row" style="gap: 10px"><span class="av l a6">HN</span><div><p class="md">Hannah Novak</p><p class="xs m3">Chicago, IL · since 2022</p></div></div></td><td><div class="row" style="gap: 4px"><span class="ch amz">a</span></div></td><td class="r num">9</td><td class="r num md">$1,280</td><td class="sm m2">Sep 14</td><td class="sm warn md">Overdue by 21 days</td><td><span class="tag a">Medium</span></td><td class="r"><button class="btn btn-soft sm"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg>Win back</button></td></tr>
+<tr><td><div class="row" style="gap: 10px"><span class="av l">MS</span><div><p class="md">Mei Sato</p><p class="xs m3">San Jose, CA · since 2023</p></div></div></td><td><div class="row" style="gap: 4px"><span class="ch shop">S</span><span class="ch pos">R</span></div></td><td class="r num">8</td><td class="r num md">$1,205</td><td class="sm m2">Nov 29</td><td class="sm">Jan 20 · <span class="m3">tableware</span></td><td><span class="tag g">Low</span></td><td class="r"><button class="icb" aria-label="More"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></button></td></tr>
+</tbody>
+</table>
+</section>
+<section class="ai row" style="padding: 16px 18px; gap: 16px">
+<span class="spark l"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 3v4M21 5h-4"/></svg></span>
+<div class="grow"><p class="md">Win back 412 VIPs who stopped ordering</p><p class="sm m2">Scout drafted a personal email with a 15% code and their most-bought item back in stock. Similar campaigns brought back 18% within 30 days.</p></div>
+<button class="btn btn-sec">Preview email</button><button class="btn btn-pri">Send to Klaviyo</button>
+</section>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return Object.assign({ themeName: t, themeClass: t === 'dark' ? 'dark' : '' }, this.vals());
+  }
+  vals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
