@@ -1,8 +1,11 @@
 import { lazy, Suspense } from "react"
 import { Navigate, Route, Routes } from "react-router-dom"
+import { AppShell } from "@/components/layout/AppShell"
 
-// Each screen is its own chunk. Screens are added here as they are built (see SCREENS.md);
-// until then everything lands on the kit.
+// Every route in SCREENS.md. Each screen is its own chunk; unbuilt ones use the placeholder
+// (swap the element for the real page as each screen lands).
+const Placeholder = lazy(() => import("@/features/placeholder/PlaceholderPage"))
+const LoginPlaceholder = lazy(() => import("@/features/auth/LoginPlaceholder"))
 const KitPage = lazy(() => import("@/features/kit/KitPage"))
 
 function RouteFallback() {
@@ -17,8 +20,27 @@ export function AppRoutes() {
   return (
     <Suspense fallback={<RouteFallback />}>
       <Routes>
+        {/* No shell */}
+        <Route path="/login" element={<LoginPlaceholder />} />
         <Route path="/kit" element={<KitPage />} />
-        <Route path="*" element={<Navigate to="/kit" replace />} />
+
+        <Route element={<AppShell />}>
+          <Route index element={<Placeholder />} />
+          <Route path="orders" element={<Placeholder />} />
+          <Route path="orders/:id" element={<Placeholder />} />
+          <Route path="exceptions" element={<Placeholder />} />
+          <Route path="fulfillment" element={<Placeholder />} />
+          <Route path="shipments" element={<Placeholder />} />
+          <Route path="returns" element={<Placeholder />} />
+          <Route path="inventory" element={<Placeholder />} />
+          <Route path="customers" element={<Placeholder />} />
+          <Route path="analytics" element={<Placeholder />} />
+          <Route path="automations" element={<Placeholder />} />
+          <Route path="scout" element={<Placeholder />} />
+          <Route path="settings" element={<Navigate to="/settings/channels" replace />} />
+          <Route path="settings/channels" element={<Placeholder />} />
+          <Route path="*" element={<Placeholder />} />
+        </Route>
       </Routes>
     </Suspense>
   )
