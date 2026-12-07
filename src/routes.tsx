@@ -15,6 +15,10 @@ const ShipmentsPage = lazy(() => import("@/features/shipments/ShipmentsPage"))
 const ReturnsPage = lazy(() => import("@/features/returns/ReturnsPage"))
 const InventoryPage = lazy(() => import("@/features/inventory/InventoryPage"))
 const CustomersPage = lazy(() => import("@/features/customers/CustomersPage"))
+const AnalyticsPage = lazy(() => import("@/features/analytics/AnalyticsPage"))
+const AutomationsPage = lazy(() => import("@/features/automations/AutomationsPage"))
+const ScoutPage = lazy(() => import("@/features/scout/ScoutPage"))
+const SettingsPage = lazy(() => import("@/features/settings/SettingsPage"))
 const KitPage = lazy(() => import("@/features/kit/KitPage"))
 
 function RouteFallback() {
@@ -43,11 +47,11 @@ export function AppRoutes() {
           <Route path="returns" element={<ReturnsPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="customers" element={<CustomersPage />} />
-          <Route path="analytics" element={<Placeholder />} />
-          <Route path="automations" element={<Placeholder />} />
-          <Route path="scout" element={<Placeholder />} />
+          <Route path="analytics" element={<AnalyticsPage />} />
+          <Route path="automations" element={<AutomationsPage />} />
+          <Route path="scout" element={<ScoutPage />} />
           <Route path="settings" element={<Navigate to="/settings/channels" replace />} />
-          <Route path="settings/channels" element={<Placeholder />} />
+          <Route path="settings/:section" element={<SettingsPage />} />
           <Route path="*" element={<Placeholder />} />
         </Route>
       </Routes>

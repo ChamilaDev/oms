@@ -86,6 +86,30 @@ export const settingsNav: NavItem = {
   keywords: "channels autonomy permissions",
 }
 
+/** Settings sub-nav. Only Sales channels is built; Scout AI points at the autonomy section on that page. */
+export const settingsSections: { group: string; items: { slug: string; label: string }[] }[] = [
+  {
+    group: "Workspace",
+    items: [
+      { slug: "channels", label: "Sales channels" },
+      { slug: "warehouses", label: "Warehouses" },
+      { slug: "carriers", label: "Carriers & rates" },
+      { slug: "returns", label: "Return policy" },
+      { slug: "scout", label: "Scout AI" },
+    ],
+  },
+  {
+    group: "Account",
+    items: [
+      { slug: "team", label: "Team & roles" },
+      { slug: "notifications", label: "Notifications" },
+      { slug: "billing", label: "Billing" },
+      { slug: "api", label: "API & webhooks" },
+    ],
+  },
+]
+export const settingsSection = (slug: string | undefined) => settingsSections.flatMap((g) => g.items).find((i) => i.slug === slug)
+
 /** Every page, in rail order. */
 export const allNav: NavItem[] = [...railGroups.flat(), scoutNav, settingsNav]
 
@@ -104,7 +128,8 @@ export function routeMeta(pathname: string): RouteMeta {
     }
   }
   if (pathname.startsWith("/settings")) {
-    return { title: "Settings", subtitle: settingsNav.subtitle, crumbs: [{ label: "Settings", to: "/settings/channels" }, { label: "Sales channels" }], reference: settingsNav.reference }
+    const section = settingsSection(pathname.split("/")[2])?.label ?? "Sales channels"
+    return { title: "Settings", subtitle: section, crumbs: [{ label: "Settings", to: "/settings/channels" }, { label: section }], reference: settingsNav.reference }
   }
   const item = allNav.find((n) => n.to === pathname)
   if (item) return { title: item.title, subtitle: item.subtitle, crumbs: [{ label: item.title }], reference: item.reference }
