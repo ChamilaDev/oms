@@ -1,6 +1,7 @@
 // /login — reference/Login.dc.html. No shell, no real auth: submitting goes to the Overview.
 import { useEffect, useId, type FormEvent } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
+import { signIn } from "@/lib/session"
 import { ArrowRight, KeyRound, Sparkles } from "lucide-react"
 import { toast } from "sonner"
 import { me, workspace } from "@/data/mock-data"
@@ -82,6 +83,7 @@ function ScoutPreview() {
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const emailId = useId()
   const passwordId = useId()
 
@@ -91,7 +93,10 @@ export default function LoginPage() {
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    navigate("/")
+    signIn()
+    // Back to the page that sent us here, or Overview.
+    const from = (location.state as { from?: string } | null)?.from
+    navigate(from && from !== "/login" ? from : "/", { replace: true })
   }
 
   return (
@@ -118,6 +123,7 @@ export default function LoginPage() {
 
             <Link
               to="/"
+              onClick={signIn}
               className="mt-7 flex items-center gap-3 rounded-[14px] border border-brand-line bg-brand-soft p-3.5 transition-colors hover:border-brand"
             >
               <Spark size={32} />

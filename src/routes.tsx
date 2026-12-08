@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react"
 import { Navigate, Route, Routes } from "react-router-dom"
 import { AppShell } from "@/components/layout/AppShell"
+import { RequireSession } from "@/components/layout/RequireSession"
 
 // Every route in SCREENS.md. Each screen is its own chunk; unbuilt ones use the placeholder
 // (swap the element for the real page as each screen lands).
@@ -37,7 +38,13 @@ export function AppRoutes() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/kit" element={<KitPage />} />
 
-        <Route element={<AppShell />}>
+        <Route
+          element={
+            <RequireSession>
+              <AppShell />
+            </RequireSession>
+          }
+        >
           <Route index element={<OverviewPage />} />
           <Route path="orders" element={<OrdersPage />} />
           <Route path="orders/:id" element={<OrderDetailPage />} />

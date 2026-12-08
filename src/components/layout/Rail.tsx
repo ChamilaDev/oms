@@ -3,6 +3,7 @@ import { Link, useMatch, useNavigate } from "react-router-dom"
 import { LogOut, Settings, UserRound } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
+import { signOut } from "@/lib/session"
 import { me } from "@/data/mock-data"
 import { railGroups, scoutNav, settingsNav, type NavItem } from "@/lib/nav"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -98,7 +99,12 @@ export function AccountMenu({ align = "start", side = "right" }: { align?: "star
           Settings
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => navigate("/login")}>
+        <DropdownMenuItem
+          onSelect={() => {
+            signOut()
+            navigate("/login")
+          }}
+        >
           <LogOut />
           Sign out
         </DropdownMenuItem>
